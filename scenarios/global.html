@@ -1,130 +1,232 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>出海咨询｜蘅桐智算 HENGTONG AI</title>
-  <meta name="description" content="用 Agent 降低多语言、多市场运营的门槛。">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="stylesheet" href="../css/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出海咨询｜蘅桐智算 HENGTONG AI</title>
+<meta name="description" content="用 Agent 降低多语言、多市场运营的门槛。">
+<meta name="theme-color" content="#04050c">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #04050c; color: #f1f3ff; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  .wrap { max-width: 1720px; margin: 0 auto; padding-left: clamp(20px, 5vw, 96px); padding-right: clamp(20px, 5vw, 96px); }
+  .sec { padding: clamp(56px, 9vh, 104px) 0; }
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .brand b { display: block; font-size: 21px; letter-spacing: .06em; }
+  .brand i { display: block; font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: .36em; margin-top: 5px; }
+  .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .top nav a { padding: 8px 18px; border-radius: 999px; font-size: 14px; color: #c9cfea; transition: background .3s, color .3s; }
+  .top nav a:hover, .top nav a.on { background: rgba(255, 255, 255, .1); color: #fff; }
+  .cta-top { padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: #f5f6fb; color: #0d0f1b; transition: background .3s; }
+  .cta-top:hover { background: #fff; }
+
+  .btn { display: inline-block; padding: 11px 24px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+  .btn.primary { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(170, 190, 255, .12) 55%, rgba(120, 146, 255, .2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 8px 26px rgba(70, 100, 255, .22); transition: box-shadow .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .btn.primary::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: skewX(-18deg); transition: left .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .btn.primary:hover::before { left: 120%; }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 10px 34px rgba(80, 112, 255, .36); }
+  .btn.ghost { color: #c9cfea; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: background .3s, color .3s; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(28px, 4.4vh, 44px); }
+
+  /* 首屏：居中的标题，下面一张场景图 */
+  .dhero { text-align: center; padding-top: clamp(40px, 8vh, 96px); }
+  .crumb { font-size: 14px; color: #7d86a8; }
+  .crumb a { color: #c9cfea; }
+  .crumb a:hover { color: #fff; }
+  .dhero h1 { margin-top: 18px; font-size: clamp(40px, 5.4vw, 80px); font-weight: 600; line-height: 1.12; letter-spacing: .01em; color: #f5f6fb; }
+  .dhero .lead { max-width: 30em; margin: 20px auto 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.7; color: #8690b2; }
+  .photo { position: relative; overflow: hidden; margin-top: clamp(40px, 7vh, 72px); aspect-ratio: 21 / 9; border-radius: 28px; background: #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+  .photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(4, 5, 12, .1), rgba(4, 5, 12, .55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+
+  .shead { text-align: center; margin-bottom: clamp(32px, 5.4vh, 54px); }
+  .shead h2 { font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
+  .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
+  .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(250px, 33vh, 300px); padding: clamp(26px, 2.4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at 78% 108%, hsl(var(--h, 225) 80% 62% / .24), transparent 70%); opacity: .5; transition: opacity .5s; pointer-events: none; }
+  .card:hover { transform: scale(1.018); }
+  .card:hover::before { opacity: .9; }
+  .card > * { position: relative; }
+  .no { align-self: flex-start; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 13px; font-weight: 500; color: #c9cfea; }
+  .card h3 { margin-top: auto; padding-top: 26px; font-size: clamp(20px, 1.8vw, 27px); font-weight: 600; line-height: 1.36; letter-spacing: -.01em; color: #f5f6fb; }
+
+  .card p { margin-top: 12px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(32px, 5vh, 52px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .trio > div { padding: clamp(24px, 2.4vw, 38px); }
+  .trio > div + div { border-left: 1px solid rgba(255, 255, 255, .07); }
+  .trio small { display: block; font-size: 13px; color: #7d86a8; }
+  .trio b { display: block; margin-top: 10px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; color: #f5f6fb; }
+  .trio p { margin-top: 10px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio.kv b { margin-top: 8px; font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; line-height: 1.5; }
+
+  /* 场景推演：左边是背景，右边是四个阶段，底部是衡量指标 */
+  .story { display: grid; grid-template-columns: .82fr 1.18fr; border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden; }
+  .story > div { padding: clamp(26px, 3vw, 52px); }
+  .story .bg { display: flex; flex-direction: column; background: radial-gradient(90% 70% at 0% 0%, rgba(96, 128, 255, .16), transparent 70%); }
+  .story h3 { margin-top: 22px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #f5f6fb; }
+  .story .bg p { margin-top: 16px; font-size: clamp(15px, 1.12vw, 16.5px); line-height: 1.85; color: #8690b2; }
+  .story .after { margin-top: auto; padding-top: 28px; }
+  .story .after small { display: block; margin-bottom: 8px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: #7d86a8; }
+  .story .after b { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.65; color: #e4e8fa; }
+  .tl { position: relative; display: grid; gap: clamp(20px, 2.6vh, 30px); align-content: center; border-left: 1px solid rgba(255, 255, 255, .07); }
+  .tl li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .tl .no { justify-self: start; }
+  .tl p { padding-top: 3px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; color: #c9cfea; }
+  .mets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 22px !important; padding-bottom: 22px !important; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .mets small { margin-right: 6px; font-size: 13px; color: #7d86a8; }
+  .mets span { padding: 7px 15px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 14px; color: #c9cfea; }
+  .fine { margin-top: 16px; text-align: center; font-size: 13px; color: #5d6585; }
+
+  .say { max-width: 26em; margin: 0 auto; text-align: center; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.6; color: #e4e8fa; }
+
+  .stage { padding: clamp(18px, 2.4vw, 40px); border-radius: 28px; background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 22px 22px, #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); display: grid; gap: clamp(12px, 1.8vh, 20px); }
+  .srow { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center; }
+  .snode { padding: clamp(14px, 1.3vw, 20px) clamp(16px, 1.5vw, 24px); border-radius: 18px; background: #14172a; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.6; color: #a3acca; }
+  .snode small { display: block; margin-bottom: 4px; font-size: 12.5px; color: #6c7391; }
+  .snode.ag { background: #222850; color: #c9d1f2; }
+  .snode.ag b { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; color: #fff; }
+  .snode.out { color: #f5f6fb; }
+  .sline { position: relative; width: clamp(18px, 3vw, 56px); height: 1px; background: rgba(255, 255, 255, .2); }
+  .sline::after { content: ""; position: absolute; top: -2.5px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #8fb4ff; animation: sdot 2.6s linear infinite; animation-delay: var(--d, 0s); }
+  @keyframes sdot { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+
+  .next { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(26px, 3vw, 48px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: box-shadow .5s; }
+  .next:hover { box-shadow: inset 0 0 0 1px rgba(170, 190, 255, .35); }
+  .next small { display: block; margin-bottom: 10px; font-size: 13.5px; color: #7d86a8; }
+  .next b { font-size: clamp(24px, 2.6vw, 40px); font-weight: 600; color: #f5f6fb; }
+  .next i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; color: #f5f6fb; background: rgba(255, 255, 255, .1); transition: background .4s, color .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .next:hover i { background: #f5f6fb; color: #0d0f1b; transform: translateX(5px); }
+
+  footer { margin-top: clamp(20px, 4vh, 48px); font-size: 13px; color: #8d95b6; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+  @media (max-width: 900px) {
+    .top nav { display: none; }
+    .cards, .trio, .story { grid-template-columns: 1fr; } .card { min-height: 0; } .card h3 { padding-top: 40px; }
+    .trio > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); } .tl { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+    .photo { aspect-ratio: 16 / 10; border-radius: 22px; }
+    .srow { grid-template-columns: 1fr; gap: 8px; } .sline { width: 1px; height: 14px; margin-left: 24px; } .sline::after { display: none; }
+    .srow + .srow { margin-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .sline::after { animation: none; } }
+</style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页">
-    <span class="brand-cn">蘅桐智算</span>
-    <span class="brand-en">HENGTONG AI</span>
-  </a>
-  <nav class="nav-links mono" aria-label="主导航">
-    <a href="../index.html#process">服务</a>
-    <a href="../index.html#scenarios">行业场景</a>
+<header class="top wrap">
+  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><b>蘅桐智算</b><i>HENGTONG AI</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#process">服务流程</a>
+    <a class="on" href="../index.html#industries">行业方案</a>
     <a href="../index.html#stack">软硬件一体</a>
-    <a class="nav-cta" href="../index.html#contact">预约咨询 <span aria-hidden="true">↗</span></a>
+    <a href="../index.html#standards">交付标准</a>
   </nav>
+  <a class="cta-top" href="../index.html#contact">预约咨询</a>
 </header>
 
 <main>
-  <section class="s-hero wrap">
-    <div class="ghost" aria-hidden="true">06</div>
-    <p class="crumb mono"><a href="../index.html#scenarios">行业场景</a> &nbsp;/&nbsp; <span class="red">06 / 06</span></p>
-    <h1><span class="mask"><span>出海咨询</span></span></h1>
-    <p class="lead" data-reveal>用 Agent 降低多语言、多市场运营的门槛。</p>
+  <section class="dhero wrap">
+    <p class="crumb"><a href="../index.html#industries">行业方案</a> · 06 / 06</p>
+    <h1>出海咨询</h1>
+    <p class="lead">用 Agent 降低多语言、多市场运营的门槛。</p>
+    <div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a><a class="btn ghost" href="../index.html#industries">查看全部场景</a></div>
+    <div class="photo rv"><img src="../assets/scenes/global.jpg" alt=""></div>
   </section>
 
-  <section class="section theme-paper">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>01</b><span>行业痛点 / Pain Points</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">落地之前，<br>通常卡在这里。</p>
-        <ol class="pains">
-          <li data-reveal><b>01</b><span>多语言内容与客服的人力成本高</span></li>
-          <li data-reveal><b>02</b><span>各市场规则与平台政策不同</span></li>
-          <li data-reveal><b>03</b><span>团队分散，信息不同步</span></li>
+      <div class="shead rv"><h2>落地之前，通常卡在这里</h2></div>
+      <div class="cards rv">
+        <div class="card" style="--h:190"><div class="no">01</div><h3>多语言内容与客服的人力成本高</h3><p>每进入一个新市场，就要再配一组懂当地语言的人。</p></div>
+        <div class="card" style="--h:225"><div class="no">02</div><h3>各市场规则与平台政策不同</h3><p>同一款商品，在不同国家要满足不同的标签、认证与平台要求。</p></div>
+        <div class="card" style="--h:262"><div class="no">03</div><h3>团队分散，信息不同步</h3><p>国内与海外隔着时差，一个问题来回确认就是一两天。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>我们的方案</h2><p>通用咨询，行业定制，全程落地交付</p></div>
+      <p class="say rv">以本地化、客服与合规三个环节为切入点，按目标市场配置 Agent 与部署方式。</p>
+      <div class="trio rv">
+        <div><small>01 · 诊断</small><p>按目标市场梳理内容、客服、合规三条线的工作量与风险点。</p></div>
+        <div><small>02 · 定制</small><p>为每个市场配置语言风格、知识库与规则清单，关键回复由人确认。</p></div>
+        <div><small>03 · 交付</small><p>根据当地的数据要求确定部署位置，新增市场时复用同一套流程。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>三个典型 Agent</h2><p>从输入到输出，每一步都清楚</p></div>
+      <div class="stage rv">
+        <div class="srow"><div class="snode"><small>输入</small>中文商品与营销内容</div><i class="sline" style="--d:0.0s"></i><div class="snode ag"><b>本地化 Agent</b>按目标市场的语言与表达习惯改写</div><i class="sline" style="--d:1.3s"></i><div class="snode out"><small>输出</small>多语言版本的内容</div></div>
+        <div class="srow"><div class="snode"><small>输入</small>海外客户的咨询</div><i class="sline" style="--d:0.5s"></i><div class="snode ag"><b>多语言客服 Agent</b>理解问题，检索知识库，起草回复</div><i class="sline" style="--d:1.8s"></i><div class="snode out"><small>输出</small>经人工确认的多语言答复</div></div>
+        <div class="srow"><div class="snode"><small>输入</small>目标市场的平台规则与公开法规</div><i class="sline" style="--d:1.0s"></i><div class="snode ag"><b>市场信息 Agent</b>整理要点，跟踪更新</div><i class="sline" style="--d:2.3s"></i><div class="snode out"><small>输出</small>市场准入清单与变更提醒</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>一次落地，是这样发生的</h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
+      <div class="story rv">
+        <div class="bg"><div class="no">场景推演</div><h3>一家准备从东南亚扩展到欧洲的消费品牌</h3><p>商品详情页靠外包翻译，客服邮件攒到第二天由国内团队统一回复。欧洲站点筹备了两个月，卡在一份没人能说全的准入清单上。</p><div class="after"><small>落地之后</small><b>开拓一个新市场，从重新组建一支团队，变成在现有流程里新增一份配置。</b></div></div>
+        <ol class="tl">
+          <li><span class="no">起点</span><p>把三条线拆开来看：内容本地化的量最大，客服对时效最敏感，合规的风险最高。</p></li>
+          <li><span class="no">试点</span><p>本地化 Agent 先处理商品内容，按目标市场的表达习惯改写，由当地同事抽检。</p></li>
+          <li><span class="no">磨合</span><p>多语言客服 Agent 起草回复，海外团队确认后发出；常见问题逐步沉淀进知识库。</p></li>
+          <li><span class="no">复用</span><p>市场信息 Agent 持续跟踪平台规则的变化。到开下一个国家时，三条线都已有现成的流程。</p></li>
         </ol>
+        <div class="mets"><small>用这些指标衡量</small><span>新市场内容的上线周期</span><span>客服的首次响应时间</span><span>准入清单的覆盖与更新及时度</span></div>
+      </div>
+      <p class="fine">以上为按行业常见情况所做的推演，用于说明落地过程，不是真实客户案例。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>软硬件一体，一并规划</h2></div>
+      <p class="say rv">根据目标市场的数据要求选择部署位置，可采用海外云节点与国内私有环境相结合的方式。</p>
+      <div class="trio kv rv">
+        <div><small>部署方式</small><b>海外云节点与国内私有环境相结合</b></div>
+        <div><small>数据边界</small><b>按目标市场的数据要求分区存放</b></div>
+        <div><small>对接系统</small><b>电商平台、客服系统与商品信息库</b></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>02</b><span>我们的方案 / Approach</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">通用咨询 → 行业定制<br>→ 全程落地交付</p>
-        <p class="big-p" data-reveal>以本地化、客服与合规三个环节为切入点，按目标市场配置 Agent 与部署方式。</p>
-      </div>
+      <a class="next rv" href="enterprise.html"><span><small>下一个场景 · 01 / 06</small><b>AI 企业落地</b></span><i>→</i></a>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>03</b><span>典型 Agent 用例 / Use Cases</span></div>
-      <div class="tabs" role="group" aria-label="选择用例">
-        <button class="chip" data-tab="0" aria-pressed="true">本地化 Agent</button>
-        <button class="chip" data-tab="1" aria-pressed="false">多语言客服 Agent</button>
-        <button class="chip" data-tab="2" aria-pressed="false">市场信息 Agent</button>
-      </div>
-      <div class="flow" data-flow="0">
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>中文商品与营销内容</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">本地化 Agent</span><p>按目标市场的语言与表达习惯改写</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>多语言版本的内容</p></div>
-      </div>
-      <div class="flow" data-flow="1" hidden>
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>海外客户的咨询</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">多语言客服 Agent</span><p>理解问题，检索知识库，起草回复</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>经人工确认的多语言答复</p></div>
-      </div>
-      <div class="flow" data-flow="2" hidden>
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>目标市场的平台规则与公开法规</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">市场信息 Agent</span><p>整理要点，跟踪更新</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>市场准入清单与变更提醒</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section theme-paper">
-    <div class="wrap">
-      <div class="label mono"><b>04</b><span>硬件与部署 / Deployment</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">软硬件一体，<br>一并规划。</p>
-        <p class="big-p" data-reveal>根据目标市场的数据要求选择部署位置，可采用海外云节点与国内私有环境相结合的方式。</p>
-      </div>
-    </div>
-  </section>
-
-  <a class="next" href="enterprise.html">
-    <i class="fill"></i>
-    <span class="mono">下一个场景 — 01 / 06</span>
-    <strong>AI 企业落地 →</strong>
-  </a>
-
-  <section class="section contact">
-    <div class="wrap">
-      <div class="label mono"><b>05</b><span>预约咨询 / Contact</span></div>
-      <h2>
-        <span class="mask"><span>聊聊你的业务，</span></span>
-        <span class="mask"><span>看 AI 落在哪里<span class="red">。</span></span></span>
-      </h2>
-      <p style="margin-top:clamp(32px,5vw,64px)"><a class="arrow-link mono" href="../index.html#contact">预约咨询 <i></i></a></p>
+      <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="wordmark" aria-hidden="true"><span>H</span><span>E</span><span>N</span><span>G</span><span>T</span><span>O</span><span>N</span><span>G</span><span class="gap"></span><span>A</span><span>I</span></div>
-    <div class="footer-row mono">
-      <span>蘅桐智算 · 企业级 AI / Agent 落地咨询</span>
-      <span>© 2026 HENGTONG AI</span>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap"><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
 
-<script src="../js/site.js"></script>
+<script>
+(function () {
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if (/[?&]still/.test(location.search) || !('IntersectionObserver' in window)) { rv.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  rv.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>

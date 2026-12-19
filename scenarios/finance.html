@@ -1,130 +1,232 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>金融｜蘅桐智算 HENGTONG AI</title>
-  <meta name="description" content="在合规与数据安全的前提下，让 Agent 进入业务一线。">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="stylesheet" href="../css/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融｜蘅桐智算 HENGTONG AI</title>
+<meta name="description" content="在合规与数据安全的前提下，让 Agent 进入业务一线。">
+<meta name="theme-color" content="#04050c">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #04050c; color: #f1f3ff; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  .wrap { max-width: 1720px; margin: 0 auto; padding-left: clamp(20px, 5vw, 96px); padding-right: clamp(20px, 5vw, 96px); }
+  .sec { padding: clamp(56px, 9vh, 104px) 0; }
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .brand b { display: block; font-size: 21px; letter-spacing: .06em; }
+  .brand i { display: block; font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: .36em; margin-top: 5px; }
+  .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .top nav a { padding: 8px 18px; border-radius: 999px; font-size: 14px; color: #c9cfea; transition: background .3s, color .3s; }
+  .top nav a:hover, .top nav a.on { background: rgba(255, 255, 255, .1); color: #fff; }
+  .cta-top { padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: #f5f6fb; color: #0d0f1b; transition: background .3s; }
+  .cta-top:hover { background: #fff; }
+
+  .btn { display: inline-block; padding: 11px 24px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+  .btn.primary { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(170, 190, 255, .12) 55%, rgba(120, 146, 255, .2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 8px 26px rgba(70, 100, 255, .22); transition: box-shadow .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .btn.primary::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: skewX(-18deg); transition: left .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .btn.primary:hover::before { left: 120%; }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 10px 34px rgba(80, 112, 255, .36); }
+  .btn.ghost { color: #c9cfea; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: background .3s, color .3s; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(28px, 4.4vh, 44px); }
+
+  /* 首屏：居中的标题，下面一张场景图 */
+  .dhero { text-align: center; padding-top: clamp(40px, 8vh, 96px); }
+  .crumb { font-size: 14px; color: #7d86a8; }
+  .crumb a { color: #c9cfea; }
+  .crumb a:hover { color: #fff; }
+  .dhero h1 { margin-top: 18px; font-size: clamp(40px, 5.4vw, 80px); font-weight: 600; line-height: 1.12; letter-spacing: .01em; color: #f5f6fb; }
+  .dhero .lead { max-width: 30em; margin: 20px auto 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.7; color: #8690b2; }
+  .photo { position: relative; overflow: hidden; margin-top: clamp(40px, 7vh, 72px); aspect-ratio: 21 / 9; border-radius: 28px; background: #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+  .photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(4, 5, 12, .1), rgba(4, 5, 12, .55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+
+  .shead { text-align: center; margin-bottom: clamp(32px, 5.4vh, 54px); }
+  .shead h2 { font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
+  .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
+  .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(250px, 33vh, 300px); padding: clamp(26px, 2.4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at 78% 108%, hsl(var(--h, 225) 80% 62% / .24), transparent 70%); opacity: .5; transition: opacity .5s; pointer-events: none; }
+  .card:hover { transform: scale(1.018); }
+  .card:hover::before { opacity: .9; }
+  .card > * { position: relative; }
+  .no { align-self: flex-start; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 13px; font-weight: 500; color: #c9cfea; }
+  .card h3 { margin-top: auto; padding-top: 26px; font-size: clamp(20px, 1.8vw, 27px); font-weight: 600; line-height: 1.36; letter-spacing: -.01em; color: #f5f6fb; }
+
+  .card p { margin-top: 12px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(32px, 5vh, 52px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .trio > div { padding: clamp(24px, 2.4vw, 38px); }
+  .trio > div + div { border-left: 1px solid rgba(255, 255, 255, .07); }
+  .trio small { display: block; font-size: 13px; color: #7d86a8; }
+  .trio b { display: block; margin-top: 10px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; color: #f5f6fb; }
+  .trio p { margin-top: 10px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio.kv b { margin-top: 8px; font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; line-height: 1.5; }
+
+  /* 场景推演：左边是背景，右边是四个阶段，底部是衡量指标 */
+  .story { display: grid; grid-template-columns: .82fr 1.18fr; border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden; }
+  .story > div { padding: clamp(26px, 3vw, 52px); }
+  .story .bg { display: flex; flex-direction: column; background: radial-gradient(90% 70% at 0% 0%, rgba(96, 128, 255, .16), transparent 70%); }
+  .story h3 { margin-top: 22px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #f5f6fb; }
+  .story .bg p { margin-top: 16px; font-size: clamp(15px, 1.12vw, 16.5px); line-height: 1.85; color: #8690b2; }
+  .story .after { margin-top: auto; padding-top: 28px; }
+  .story .after small { display: block; margin-bottom: 8px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: #7d86a8; }
+  .story .after b { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.65; color: #e4e8fa; }
+  .tl { position: relative; display: grid; gap: clamp(20px, 2.6vh, 30px); align-content: center; border-left: 1px solid rgba(255, 255, 255, .07); }
+  .tl li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .tl .no { justify-self: start; }
+  .tl p { padding-top: 3px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; color: #c9cfea; }
+  .mets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 22px !important; padding-bottom: 22px !important; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .mets small { margin-right: 6px; font-size: 13px; color: #7d86a8; }
+  .mets span { padding: 7px 15px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 14px; color: #c9cfea; }
+  .fine { margin-top: 16px; text-align: center; font-size: 13px; color: #5d6585; }
+
+  .say { max-width: 26em; margin: 0 auto; text-align: center; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.6; color: #e4e8fa; }
+
+  .stage { padding: clamp(18px, 2.4vw, 40px); border-radius: 28px; background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 22px 22px, #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); display: grid; gap: clamp(12px, 1.8vh, 20px); }
+  .srow { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center; }
+  .snode { padding: clamp(14px, 1.3vw, 20px) clamp(16px, 1.5vw, 24px); border-radius: 18px; background: #14172a; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.6; color: #a3acca; }
+  .snode small { display: block; margin-bottom: 4px; font-size: 12.5px; color: #6c7391; }
+  .snode.ag { background: #222850; color: #c9d1f2; }
+  .snode.ag b { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; color: #fff; }
+  .snode.out { color: #f5f6fb; }
+  .sline { position: relative; width: clamp(18px, 3vw, 56px); height: 1px; background: rgba(255, 255, 255, .2); }
+  .sline::after { content: ""; position: absolute; top: -2.5px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #8fb4ff; animation: sdot 2.6s linear infinite; animation-delay: var(--d, 0s); }
+  @keyframes sdot { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+
+  .next { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(26px, 3vw, 48px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: box-shadow .5s; }
+  .next:hover { box-shadow: inset 0 0 0 1px rgba(170, 190, 255, .35); }
+  .next small { display: block; margin-bottom: 10px; font-size: 13.5px; color: #7d86a8; }
+  .next b { font-size: clamp(24px, 2.6vw, 40px); font-weight: 600; color: #f5f6fb; }
+  .next i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; color: #f5f6fb; background: rgba(255, 255, 255, .1); transition: background .4s, color .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .next:hover i { background: #f5f6fb; color: #0d0f1b; transform: translateX(5px); }
+
+  footer { margin-top: clamp(20px, 4vh, 48px); font-size: 13px; color: #8d95b6; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+  @media (max-width: 900px) {
+    .top nav { display: none; }
+    .cards, .trio, .story { grid-template-columns: 1fr; } .card { min-height: 0; } .card h3 { padding-top: 40px; }
+    .trio > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); } .tl { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+    .photo { aspect-ratio: 16 / 10; border-radius: 22px; }
+    .srow { grid-template-columns: 1fr; gap: 8px; } .sline { width: 1px; height: 14px; margin-left: 24px; } .sline::after { display: none; }
+    .srow + .srow { margin-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .sline::after { animation: none; } }
+</style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页">
-    <span class="brand-cn">蘅桐智算</span>
-    <span class="brand-en">HENGTONG AI</span>
-  </a>
-  <nav class="nav-links mono" aria-label="主导航">
-    <a href="../index.html#process">服务</a>
-    <a href="../index.html#scenarios">行业场景</a>
+<header class="top wrap">
+  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><b>蘅桐智算</b><i>HENGTONG AI</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#process">服务流程</a>
+    <a class="on" href="../index.html#industries">行业方案</a>
     <a href="../index.html#stack">软硬件一体</a>
-    <a class="nav-cta" href="../index.html#contact">预约咨询 <span aria-hidden="true">↗</span></a>
+    <a href="../index.html#standards">交付标准</a>
   </nav>
+  <a class="cta-top" href="../index.html#contact">预约咨询</a>
 </header>
 
 <main>
-  <section class="s-hero wrap">
-    <div class="ghost" aria-hidden="true">03</div>
-    <p class="crumb mono"><a href="../index.html#scenarios">行业场景</a> &nbsp;/&nbsp; <span class="red">03 / 06</span></p>
-    <h1><span class="mask"><span>金融</span></span></h1>
-    <p class="lead" data-reveal>在合规与数据安全的前提下，让 Agent 进入业务一线。</p>
+  <section class="dhero wrap">
+    <p class="crumb"><a href="../index.html#industries">行业方案</a> · 03 / 06</p>
+    <h1>金融</h1>
+    <p class="lead">在合规与数据安全的前提下，让 Agent 进入业务一线。</p>
+    <div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a><a class="btn ghost" href="../index.html#industries">查看全部场景</a></div>
+    <div class="photo rv"><img src="../assets/scenes/finance.jpg" alt=""></div>
   </section>
 
-  <section class="section theme-paper">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>01</b><span>行业痛点 / Pain Points</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">落地之前，<br>通常卡在这里。</p>
-        <ol class="pains">
-          <li data-reveal><b>01</b><span>数据敏感，公有模型难以直接使用</span></li>
-          <li data-reveal><b>02</b><span>文档与审核工作量大，人工处理慢</span></li>
-          <li data-reveal><b>03</b><span>结论需要可解释、可追溯</span></li>
+      <div class="shead rv"><h2>落地之前，通常卡在这里</h2></div>
+      <div class="cards rv">
+        <div class="card" style="--h:190"><div class="no">01</div><h3>数据敏感，公有模型难以直接使用</h3><p>客户信息与交易数据不能离开机构，现成的公有服务用不上。</p></div>
+        <div class="card" style="--h:225"><div class="no">02</div><h3>文档与审核工作量大，人工处理慢</h3><p>研报、公告、申请材料每天成批到来，靠人逐页读，慢，也容易漏。</p></div>
+        <div class="card" style="--h:262"><div class="no">03</div><h3>结论需要可解释、可追溯</h3><p>一个没有出处的结论，在风控与合规面前等于没有结论。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>我们的方案</h2><p>通用咨询，行业定制，全程落地交付</p></div>
+      <p class="say rv">全流程私有化部署，Agent 的每一步都保留依据与日志，人在关键节点确认。</p>
+      <div class="trio rv">
+        <div><small>01 · 诊断</small><p>与业务、合规、科技三方一起确认边界：哪些数据可用，哪些节点必须由人确认。</p></div>
+        <div><small>02 · 定制</small><p>在机构内网完成部署，Agent 的每一步输出都附带原文出处并写入日志。</p></div>
+        <div><small>03 · 交付</small><p>先在一条业务线试运行，由合规复核通过后，再扩展到其他条线。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>三个典型 Agent</h2><p>从输入到输出，每一步都清楚</p></div>
+      <div class="stage rv">
+        <div class="srow"><div class="snode"><small>输入</small>研报、公告与财报</div><i class="sline" style="--d:0.0s"></i><div class="snode ag"><b>研报解读 Agent</b>提取要点，对比历史口径，标注出处</div><i class="sline" style="--d:1.3s"></i><div class="snode out"><small>输出</small>结构化摘要与对比表</div></div>
+        <div class="srow"><div class="snode"><small>输入</small>申请材料与相关报告</div><i class="sline" style="--d:0.5s"></i><div class="snode ag"><b>材料预审 Agent</b>核对完整性，交叉校验，提示风险点</div><i class="sline" style="--d:1.8s"></i><div class="snode out"><small>输出</small>供审批人复核的预审意见</div></div>
+        <div class="srow"><div class="snode"><small>输入</small>监管文件与内部制度</div><i class="sline" style="--d:1.0s"></i><div class="snode ag"><b>合规问答 Agent</b>按条款检索并回答，附上原文</div><i class="sline" style="--d:2.3s"></i><div class="snode out"><small>输出</small>可追溯的合规答复</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>一次落地，是这样发生的</h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
+      <div class="story rv">
+        <div class="bg"><div class="no">场景推演</div><h3>一家区域性银行的授信审批部门</h3><p>一笔对公授信的申请材料有上百页。审批人要先花大半天核对材料是否齐全、数字是否一致，然后才开始真正的判断。</p><div class="after"><small>落地之后</small><b>审批人的第一步不再是翻材料，而是直接看一份带出处的预审意见。</b></div></div>
+        <ol class="tl">
+          <li><span class="no">起点</span><p>梳理审批流程后确认，完整性核对与交叉校验占去了审批人最多的时间，而这部分规则是明确的。</p></li>
+          <li><span class="no">试点</span><p>材料预审 Agent 部署在行内网络，逐项核对清单，比对报表之间的勾稽关系，列出疑点。</p></li>
+          <li><span class="no">磨合</span><p>每一条疑点都链接到原始页码。审批人可以采纳，也可以驳回，两种操作都留下记录。</p></li>
+          <li><span class="no">复用</span><p>审批人确认过的判断沉淀为规则，同一套做法延伸到贷后检查。</p></li>
         </ol>
+        <div class="mets"><small>用这些指标衡量</small><span>单笔材料的预审时长</span><span>疑点提示被采纳的比例</span><span>结论可追溯到原文的比例</span></div>
+      </div>
+      <p class="fine">以上为按行业常见情况所做的推演，用于说明落地过程，不是真实客户案例。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>软硬件一体，一并规划</h2></div>
+      <p class="say rv">采用全私有化部署，推理服务器置于机构内网，可按要求适配国产化算力。</p>
+      <div class="trio kv rv">
+        <div><small>部署方式</small><b>全私有化，推理服务器置于机构内网</b></div>
+        <div><small>数据边界</small><b>数据不出内网，全程留痕可审计</b></div>
+        <div><small>对接系统</small><b>信贷系统、文档影像平台，可适配国产化算力</b></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>02</b><span>我们的方案 / Approach</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">通用咨询 → 行业定制<br>→ 全程落地交付</p>
-        <p class="big-p" data-reveal>全流程私有化部署，Agent 的每一步都保留依据与日志，人在关键节点确认。</p>
-      </div>
+      <a class="next rv" href="supply-chain.html"><span><small>下一个场景 · 04 / 06</small><b>供应链 / 供应商</b></span><i>→</i></a>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>03</b><span>典型 Agent 用例 / Use Cases</span></div>
-      <div class="tabs" role="group" aria-label="选择用例">
-        <button class="chip" data-tab="0" aria-pressed="true">研报解读 Agent</button>
-        <button class="chip" data-tab="1" aria-pressed="false">材料预审 Agent</button>
-        <button class="chip" data-tab="2" aria-pressed="false">合规问答 Agent</button>
-      </div>
-      <div class="flow" data-flow="0">
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>研报、公告与财报</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">研报解读 Agent</span><p>提取要点，对比历史口径，标注出处</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>结构化摘要与对比表</p></div>
-      </div>
-      <div class="flow" data-flow="1" hidden>
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>申请材料与相关报告</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">材料预审 Agent</span><p>核对完整性，交叉校验，提示风险点</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>供审批人复核的预审意见</p></div>
-      </div>
-      <div class="flow" data-flow="2" hidden>
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>监管文件与内部制度</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">合规问答 Agent</span><p>按条款检索并回答，附上原文</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>可追溯的合规答复</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section theme-paper">
-    <div class="wrap">
-      <div class="label mono"><b>04</b><span>硬件与部署 / Deployment</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">软硬件一体，<br>一并规划。</p>
-        <p class="big-p" data-reveal>采用全私有化部署，推理服务器置于机构内网，可按要求适配国产化算力。</p>
-      </div>
-    </div>
-  </section>
-
-  <a class="next" href="supply-chain.html">
-    <i class="fill"></i>
-    <span class="mono">下一个场景 — 04 / 06</span>
-    <strong>供应链 / 供应商 →</strong>
-  </a>
-
-  <section class="section contact">
-    <div class="wrap">
-      <div class="label mono"><b>05</b><span>预约咨询 / Contact</span></div>
-      <h2>
-        <span class="mask"><span>聊聊你的业务，</span></span>
-        <span class="mask"><span>看 AI 落在哪里<span class="red">。</span></span></span>
-      </h2>
-      <p style="margin-top:clamp(32px,5vw,64px)"><a class="arrow-link mono" href="../index.html#contact">预约咨询 <i></i></a></p>
+      <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="wordmark" aria-hidden="true"><span>H</span><span>E</span><span>N</span><span>G</span><span>T</span><span>O</span><span>N</span><span>G</span><span class="gap"></span><span>A</span><span>I</span></div>
-    <div class="footer-row mono">
-      <span>蘅桐智算 · 企业级 AI / Agent 落地咨询</span>
-      <span>© 2026 HENGTONG AI</span>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap"><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
 
-<script src="../js/site.js"></script>
+<script>
+(function () {
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if (/[?&]still/.test(location.search) || !('IntersectionObserver' in window)) { rv.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  rv.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>

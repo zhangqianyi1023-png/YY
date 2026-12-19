@@ -86,143 +86,336 @@ SCENARIOS = [
     },
 ]
 
+
+# 每个场景的扩充内容。「推演」是按行业常见情况写的示意过程，不是真实客户案例，页面上有标注。
+EXTRA = {
+    "enterprise": {
+        "pain_desc": ["可做的事很多，但哪一件能在一个季度内看到变化，没有人说得清。", "演示效果不错，却没有接进系统与权限，员工用过一次就回到老办法。", "市场部、法务部、财务部各买各的工具，知识与数据留在各自的角落里。"],
+        "steps": [("诊断", "访谈业务负责人，盘点流程、数据与现有算力，按投入和见效速度给环节排序。"), ("定制", "只选一到两个环节先做，把 Agent 接入现有的办公系统、权限和审批流。"), ("交付", "上线后跟踪真实使用情况，稳定下来再把同一套工作流复制到下一个部门。")],
+        "story": {
+            "who": "一家三百人规模的装备制造企业",
+            "before": "法务与采购每周要过几十份供应商合同。多数条款是标准的，但每一份都要有人从头读到尾，业务部门常常为一个签字等上好几天。",
+            "flow": [("起点", "诊断发现，合同审阅里大部分时间花在核对标准条款上，真正需要判断的只有少数几条。"), ("试点", "流程预审 Agent 先在采购合同上运行，逐条对照公司的合同范本，标出偏离的条款和缺失的附件。"), ("磨合", "法务把每一次改判都反馈回去，规则库随之修正。两类人的分工逐渐清晰：Agent 读全文，人看标红。"), ("复用", "同一套工作流换上新的规则，接着用在报销单和采购申请上，不必重新搭建。")],
+            "after": "审批人打开的不再是一份原始合同，而是一份标好重点的预审意见。",
+            "metrics": ["单份合同的审阅时长", "需要人工判断的条款占比", "业务部门的等待时间"],
+        },
+        "deploy": [("部署方式", "本地推理一体机，或企业私有云"), ("数据边界", "合同与经营数据不出企业内网"), ("对接系统", "OA、ERP、文档库与统一身份认证")],
+    },
+    "aigc": {
+        "pain_desc": ["关键环节握在少数几个人手里，人一忙，整条线就慢下来。", "上个月刚调顺的流程，这个月换了模型又得重来，经验留不下来。", "任务一多就排队，临时加云资源，账单到月底才看得清。"],
+        "steps": [("诊断", "把现有的内容生产拆成工序，找出最耗人、最容易返工的那几步。"), ("定制", "为每道工序配置 Agent 与合适的生成模型，品牌规范和审核标准写进流程。"), ("交付", "按日常与高峰的任务量规划本地和云端算力，流程随模型更新持续维护。")],
+        "story": {
+            "who": "一支二十人的品牌内容团队",
+            "before": "每次新品上市都要在两周内交出上百条图文和短视频。脚本、分镜、出图、改图全靠人接力，最后几天总在通宵。",
+            "flow": [("起点", "把一次上市任务完整记录下来，发现一半以上的时间花在改尺寸、换文案、对规范这类重复劳动上。"), ("试点", "脚本与分镜 Agent 先接手初稿，创意负责人只做取舍和修改，不再从空白页开始。"), ("磨合", "批量素材 Agent 按品牌规范一次生成多个尺寸和版本，审核 Agent 先过一遍再交给人看。"), ("复用", "这条流水线沉淀为模板，下一次上市只需要换产品信息和参考素材。")],
+            "after": "团队的时间从执行挪到判断上：哪一版更好，哪个方向值得继续。",
+            "metrics": ["单条素材的制作周期", "一次通过审核的比例", "每条素材的算力成本"],
+        },
+        "deploy": [("部署方式", "本地 GPU 工作站，加云端弹性算力"), ("数据边界", "品牌素材与未发布内容留在本地"), ("对接系统", "素材库、项目管理工具与发布平台")],
+    },
+    "finance": {
+        "pain_desc": ["客户信息与交易数据不能离开机构，现成的公有服务用不上。", "研报、公告、申请材料每天成批到来，靠人逐页读，慢，也容易漏。", "一个没有出处的结论，在风控与合规面前等于没有结论。"],
+        "steps": [("诊断", "与业务、合规、科技三方一起确认边界：哪些数据可用，哪些节点必须由人确认。"), ("定制", "在机构内网完成部署，Agent 的每一步输出都附带原文出处并写入日志。"), ("交付", "先在一条业务线试运行，由合规复核通过后，再扩展到其他条线。")],
+        "story": {
+            "who": "一家区域性银行的授信审批部门",
+            "before": "一笔对公授信的申请材料有上百页。审批人要先花大半天核对材料是否齐全、数字是否一致，然后才开始真正的判断。",
+            "flow": [("起点", "梳理审批流程后确认，完整性核对与交叉校验占去了审批人最多的时间，而这部分规则是明确的。"), ("试点", "材料预审 Agent 部署在行内网络，逐项核对清单，比对报表之间的勾稽关系，列出疑点。"), ("磨合", "每一条疑点都链接到原始页码。审批人可以采纳，也可以驳回，两种操作都留下记录。"), ("复用", "审批人确认过的判断沉淀为规则，同一套做法延伸到贷后检查。")],
+            "after": "审批人的第一步不再是翻材料，而是直接看一份带出处的预审意见。",
+            "metrics": ["单笔材料的预审时长", "疑点提示被采纳的比例", "结论可追溯到原文的比例"],
+        },
+        "deploy": [("部署方式", "全私有化，推理服务器置于机构内网"), ("数据边界", "数据不出内网，全程留痕可审计"), ("对接系统", "信贷系统、文档影像平台，可适配国产化算力")],
+    },
+    "supply-chain": {
+        "pain_desc": ["资质在一个系统，履约记录在另一个表格，判断一家供应商要问好几个人。", "销售在催货，仓库却堆着卖不动的型号，两边看的不是同一组数字。", "一张订单从下单到入库要打十几通电话，哪一步卡住了没人第一时间知道。"],
+        "steps": [("诊断", "沿着一张订单走完全程，标出信息断点，以及只能靠人盯的环节。"), ("定制", "打通 ERP、仓储与物流数据，Agent 负责持续跟踪并给出建议。"), ("交付", "预警规则与业务一起校准，决定权始终留在采购和计划人员手里。")],
+        "story": {
+            "who": "一家有两百多家供应商的消费电子制造商",
+            "before": "计划员每天早上的第一件事是导出三张表，手工比对在途订单与库存。等发现某个物料要断料，往往已经来不及调整。",
+            "flow": [("起点", "跟随几张典型订单走了一遍，发现延误信号其实早就出现在物流状态里，只是没有人持续在看。"), ("试点", "订单跟进 Agent 接入采购订单与物流节点，每天巡检，把有延误风险的订单列成清单。"), ("磨合", "计划员反馈哪些预警有用、哪些是噪音，阈值按物料的重要程度分级调整。"), ("复用", "同一套数据底座接着支撑补货建议，供应商评估也用上了积累下来的履约记录。")],
+            "after": "计划员早上看到的是一份已经排好优先级的异常清单。",
+            "metrics": ["从延误发生到被发现的时间", "缺货与积压的次数", "每张订单的人工跟进次数"],
+        },
+        "deploy": [("部署方式", "企业私有环境，现场可配边缘计算设备"), ("数据边界", "采购价格与供应商数据留在企业内部"), ("对接系统", "ERP、WMS、物流平台与供应商门户")],
+    },
+    "ecommerce-ads": {
+        "pain_desc": ["一组素材跑上几天就衰退，设计团队永远在赶下一批。", "每个平台对点击和转化的定义都不一样，汇总一次要对半天的数。", "等周报出来，预算已经花掉了；调整的依据常常只是印象。"],
+        "steps": [("诊断", "梳理从选品、素材到投放、复盘的完整链路，统一各平台的数据口径。"), ("定制", "素材、监控、复盘三个 Agent 分别接入素材库和各平台的投放数据。"), ("交付", "建立每日迭代的节奏：早上看复盘，白天调投放，晚上备好新素材。")],
+        "story": {
+            "who": "一个在三个平台同时投放的家居品牌",
+            "before": "投手每天在几个后台之间来回切换。表现下滑的素材往往要多烧一两天预算才被换掉，而新素材要排队等设计。",
+            "flow": [("起点", "对齐三个平台的数据口径后，第一次能在一张表里看清每一条素材的真实表现。"), ("试点", "投放监控 Agent 按规则巡检，在素材开始衰退时就发出提醒，并附上调整建议。"), ("磨合", "广告素材 Agent 参考历史高表现素材批量生成新版本，投手从中挑选，再决定测试哪些。"), ("复用", "复盘报告 Agent 每天生成归因分析，结论直接成为第二天生成素材的输入。")],
+            "after": "素材、投放和复盘不再是三件事，而是一个每天转一圈的循环。",
+            "metrics": ["从素材衰退到被替换的时间", "每周可测试的素材数量", "复盘报告的产出时效"],
+        },
+        "deploy": [("部署方式", "本地 GPU 工作站，大促期间调用云端算力"), ("数据边界", "投放数据与成交数据由企业自己掌握"), ("对接系统", "各平台的投放后台、素材库与订单系统")],
+    },
+    "global": {
+        "pain_desc": ["每进入一个新市场，就要再配一组懂当地语言的人。", "同一款商品，在不同国家要满足不同的标签、认证与平台要求。", "国内与海外隔着时差，一个问题来回确认就是一两天。"],
+        "steps": [("诊断", "按目标市场梳理内容、客服、合规三条线的工作量与风险点。"), ("定制", "为每个市场配置语言风格、知识库与规则清单，关键回复由人确认。"), ("交付", "根据当地的数据要求确定部署位置，新增市场时复用同一套流程。")],
+        "story": {
+            "who": "一家准备从东南亚扩展到欧洲的消费品牌",
+            "before": "商品详情页靠外包翻译，客服邮件攒到第二天由国内团队统一回复。欧洲站点筹备了两个月，卡在一份没人能说全的准入清单上。",
+            "flow": [("起点", "把三条线拆开来看：内容本地化的量最大，客服对时效最敏感，合规的风险最高。"), ("试点", "本地化 Agent 先处理商品内容，按目标市场的表达习惯改写，由当地同事抽检。"), ("磨合", "多语言客服 Agent 起草回复，海外团队确认后发出；常见问题逐步沉淀进知识库。"), ("复用", "市场信息 Agent 持续跟踪平台规则的变化。到开下一个国家时，三条线都已有现成的流程。")],
+            "after": "开拓一个新市场，从重新组建一支团队，变成在现有流程里新增一份配置。",
+            "metrics": ["新市场内容的上线周期", "客服的首次响应时间", "准入清单的覆盖与更新及时度"],
+        },
+        "deploy": [("部署方式", "海外云节点与国内私有环境相结合"), ("数据边界", "按目标市场的数据要求分区存放"), ("对接系统", "电商平台、客服系统与商品信息库")],
+    },
+}
+
+CSS = """
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #04050c; color: #f1f3ff; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  .wrap { max-width: 1720px; margin: 0 auto; padding-left: clamp(20px, 5vw, 96px); padding-right: clamp(20px, 5vw, 96px); }
+  .sec { padding: clamp(56px, 9vh, 104px) 0; }
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .brand b { display: block; font-size: 21px; letter-spacing: .06em; }
+  .brand i { display: block; font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: .36em; margin-top: 5px; }
+  .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .top nav a { padding: 8px 18px; border-radius: 999px; font-size: 14px; color: #c9cfea; transition: background .3s, color .3s; }
+  .top nav a:hover, .top nav a.on { background: rgba(255, 255, 255, .1); color: #fff; }
+  .cta-top { padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: #f5f6fb; color: #0d0f1b; transition: background .3s; }
+  .cta-top:hover { background: #fff; }
+
+  .btn { display: inline-block; padding: 11px 24px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+  .btn.primary { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(170, 190, 255, .12) 55%, rgba(120, 146, 255, .2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 8px 26px rgba(70, 100, 255, .22); transition: box-shadow .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .btn.primary::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: skewX(-18deg); transition: left .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .btn.primary:hover::before { left: 120%; }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 10px 34px rgba(80, 112, 255, .36); }
+  .btn.ghost { color: #c9cfea; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: background .3s, color .3s; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(28px, 4.4vh, 44px); }
+
+  /* 首屏：居中的标题，下面一张场景图 */
+  .dhero { text-align: center; padding-top: clamp(40px, 8vh, 96px); }
+  .crumb { font-size: 14px; color: #7d86a8; }
+  .crumb a { color: #c9cfea; }
+  .crumb a:hover { color: #fff; }
+  .dhero h1 { margin-top: 18px; font-size: clamp(40px, 5.4vw, 80px); font-weight: 600; line-height: 1.12; letter-spacing: .01em; color: #f5f6fb; }
+  .dhero .lead { max-width: 30em; margin: 20px auto 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.7; color: #8690b2; }
+  .photo { position: relative; overflow: hidden; margin-top: clamp(40px, 7vh, 72px); aspect-ratio: 21 / 9; border-radius: 28px; background: #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+  .photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(4, 5, 12, .1), rgba(4, 5, 12, .55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+
+  .shead { text-align: center; margin-bottom: clamp(32px, 5.4vh, 54px); }
+  .shead h2 { font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
+  .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
+  .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(250px, 33vh, 300px); padding: clamp(26px, 2.4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at 78% 108%, hsl(var(--h, 225) 80% 62% / .24), transparent 70%); opacity: .5; transition: opacity .5s; pointer-events: none; }
+  .card:hover { transform: scale(1.018); }
+  .card:hover::before { opacity: .9; }
+  .card > * { position: relative; }
+  .no { align-self: flex-start; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 13px; font-weight: 500; color: #c9cfea; }
+  .card h3 { margin-top: auto; padding-top: 26px; font-size: clamp(20px, 1.8vw, 27px); font-weight: 600; line-height: 1.36; letter-spacing: -.01em; color: #f5f6fb; }
+
+  .card p { margin-top: 12px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(32px, 5vh, 52px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .trio > div { padding: clamp(24px, 2.4vw, 38px); }
+  .trio > div + div { border-left: 1px solid rgba(255, 255, 255, .07); }
+  .trio small { display: block; font-size: 13px; color: #7d86a8; }
+  .trio b { display: block; margin-top: 10px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; color: #f5f6fb; }
+  .trio p { margin-top: 10px; font-size: clamp(14.5px, 1.08vw, 16px); line-height: 1.75; color: #8690b2; }
+  .trio.kv b { margin-top: 8px; font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; line-height: 1.5; }
+
+  /* 场景推演：左边是背景，右边是四个阶段，底部是衡量指标 */
+  .story { display: grid; grid-template-columns: .82fr 1.18fr; border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden; }
+  .story > div { padding: clamp(26px, 3vw, 52px); }
+  .story .bg { display: flex; flex-direction: column; background: radial-gradient(90% 70% at 0% 0%, rgba(96, 128, 255, .16), transparent 70%); }
+  .story h3 { margin-top: 22px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #f5f6fb; }
+  .story .bg p { margin-top: 16px; font-size: clamp(15px, 1.12vw, 16.5px); line-height: 1.85; color: #8690b2; }
+  .story .after { margin-top: auto; padding-top: 28px; }
+  .story .after small { display: block; margin-bottom: 8px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: #7d86a8; }
+  .story .after b { font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.65; color: #e4e8fa; }
+  .tl { position: relative; display: grid; gap: clamp(20px, 2.6vh, 30px); align-content: center; border-left: 1px solid rgba(255, 255, 255, .07); }
+  .tl li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .tl .no { justify-self: start; }
+  .tl p { padding-top: 3px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; color: #c9cfea; }
+  .mets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 22px !important; padding-bottom: 22px !important; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .mets small { margin-right: 6px; font-size: 13px; color: #7d86a8; }
+  .mets span { padding: 7px 15px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 14px; color: #c9cfea; }
+  .fine { margin-top: 16px; text-align: center; font-size: 13px; color: #5d6585; }
+
+  .say { max-width: 26em; margin: 0 auto; text-align: center; font-size: clamp(20px, 2vw, 30px); font-weight: 500; line-height: 1.6; color: #e4e8fa; }
+
+  .stage { padding: clamp(18px, 2.4vw, 40px); border-radius: 28px; background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 22px 22px, #0d0f1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); display: grid; gap: clamp(12px, 1.8vh, 20px); }
+  .srow { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center; }
+  .snode { padding: clamp(14px, 1.3vw, 20px) clamp(16px, 1.5vw, 24px); border-radius: 18px; background: #14172a; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.6; color: #a3acca; }
+  .snode small { display: block; margin-bottom: 4px; font-size: 12.5px; color: #6c7391; }
+  .snode.ag { background: #222850; color: #c9d1f2; }
+  .snode.ag b { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; color: #fff; }
+  .snode.out { color: #f5f6fb; }
+  .sline { position: relative; width: clamp(18px, 3vw, 56px); height: 1px; background: rgba(255, 255, 255, .2); }
+  .sline::after { content: ""; position: absolute; top: -2.5px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #8fb4ff; animation: sdot 2.6s linear infinite; animation-delay: var(--d, 0s); }
+  @keyframes sdot { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+
+  .next { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(26px, 3vw, 48px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: box-shadow .5s; }
+  .next:hover { box-shadow: inset 0 0 0 1px rgba(170, 190, 255, .35); }
+  .next small { display: block; margin-bottom: 10px; font-size: 13.5px; color: #7d86a8; }
+  .next b { font-size: clamp(24px, 2.6vw, 40px); font-weight: 600; color: #f5f6fb; }
+  .next i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 18px; color: #f5f6fb; background: rgba(255, 255, 255, .1); transition: background .4s, color .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .next:hover i { background: #f5f6fb; color: #0d0f1b; transform: translateX(5px); }
+
+  footer { margin-top: clamp(20px, 4vh, 48px); font-size: 13px; color: #8d95b6; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+  @media (max-width: 900px) {
+    .top nav { display: none; }
+    .cards, .trio, .story { grid-template-columns: 1fr; } .card { min-height: 0; } .card h3 { padding-top: 40px; }
+    .trio > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); } .tl { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+    .photo { aspect-ratio: 16 / 10; border-radius: 22px; }
+    .srow { grid-template-columns: 1fr; gap: 8px; } .sline { width: 1px; height: 14px; margin-left: 24px; } .sline::after { display: none; }
+    .srow + .srow { margin-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .sline::after { animation: none; } }
+"""
+
 PAGE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}｜蘅桐智算 HENGTONG AI</title>
-  <meta name="description" content="{lead}">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="stylesheet" href="../css/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}｜蘅桐智算 HENGTONG AI</title>
+<meta name="description" content="{lead}">
+<meta name="theme-color" content="#04050c">
+<style>{css}</style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页">
-    <span class="brand-cn">蘅桐智算</span>
-    <span class="brand-en">HENGTONG AI</span>
-  </a>
-  <nav class="nav-links mono" aria-label="主导航">
-    <a href="../index.html#process">服务</a>
-    <a href="../index.html#scenarios">行业场景</a>
+<header class="top wrap">
+  <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><b>蘅桐智算</b><i>HENGTONG AI</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#process">服务流程</a>
+    <a class="on" href="../index.html#industries">行业方案</a>
     <a href="../index.html#stack">软硬件一体</a>
-    <a class="nav-cta" href="../index.html#contact">预约咨询 <span aria-hidden="true">↗</span></a>
+    <a href="../index.html#standards">交付标准</a>
   </nav>
+  <a class="cta-top" href="../index.html#contact">预约咨询</a>
 </header>
 
 <main>
-  <section class="s-hero wrap">
-    <div class="ghost" aria-hidden="true">{no}</div>
-    <p class="crumb mono"><a href="../index.html#scenarios">行业场景</a> &nbsp;/&nbsp; <span class="red">{no} / 06</span></p>
-    <h1><span class="mask"><span>{title}</span></span></h1>
-    <p class="lead" data-reveal>{lead}</p>
+  <section class="dhero wrap">
+    <p class="crumb"><a href="../index.html#industries">行业方案</a> · {no} / 06</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a><a class="btn ghost" href="../index.html#industries">查看全部场景</a></div>
+    <div class="photo rv"><img src="../assets/scenes/{slug}.jpg" alt=""></div>
   </section>
 
-  <section class="section theme-paper">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>01</b><span>行业痛点 / Pain Points</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">落地之前，<br>通常卡在这里。</p>
-        <ol class="pains">
+      <div class="shead rv"><h2>落地之前，通常卡在这里</h2></div>
+      <div class="cards rv">
 {pains}
-        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>02</b><span>我们的方案 / Approach</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">通用咨询 → 行业定制<br>→ 全程落地交付</p>
-        <p class="big-p" data-reveal>{solution}</p>
+      <div class="shead rv"><h2>我们的方案</h2><p>通用咨询，行业定制，全程落地交付</p></div>
+      <p class="say rv">{solution}</p>
+      <div class="trio rv">
+{steps}
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>03</b><span>典型 Agent 用例 / Use Cases</span></div>
-      <div class="tabs" role="group" aria-label="选择用例">
-{tabs}
-      </div>
+      <div class="shead rv"><h2>三个典型 Agent</h2><p>从输入到输出，每一步都清楚</p></div>
+      <div class="stage rv">
 {flows}
-    </div>
-  </section>
-
-  <section class="section theme-paper">
-    <div class="wrap">
-      <div class="label mono"><b>04</b><span>硬件与部署 / Deployment</span></div>
-      <div class="two">
-        <p class="mono" style="color:var(--muted)">软硬件一体，<br>一并规划。</p>
-        <p class="big-p" data-reveal>{hardware}</p>
       </div>
     </div>
   </section>
 
-  <a class="next" href="{next_slug}.html">
-    <i class="fill"></i>
-    <span class="mono">下一个场景 — {next_no} / 06</span>
-    <strong>{next_title} →</strong>
-  </a>
-
-  <section class="section contact">
+  <section class="sec">
     <div class="wrap">
-      <div class="label mono"><b>05</b><span>预约咨询 / Contact</span></div>
-      <h2>
-        <span class="mask"><span>聊聊你的业务，</span></span>
-        <span class="mask"><span>看 AI 落在哪里<span class="red">。</span></span></span>
-      </h2>
-      <p style="margin-top:clamp(32px,5vw,64px)"><a class="arrow-link mono" href="../index.html#contact">预约咨询 <i></i></a></p>
+      <div class="shead rv"><h2>一次落地，是这样发生的</h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
+      <div class="story rv">
+        <div class="bg"><div class="no">场景推演</div><h3>{who}</h3><p>{before}</p><div class="after"><small>落地之后</small><b>{after}</b></div></div>
+        <ol class="tl">
+{flow}
+        </ol>
+        <div class="mets"><small>用这些指标衡量</small>{metrics}</div>
+      </div>
+      <p class="fine">以上为按行业常见情况所做的推演，用于说明落地过程，不是真实客户案例。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>软硬件一体，一并规划</h2></div>
+      <p class="say rv">{hardware}</p>
+      <div class="trio kv rv">
+{deploy}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <a class="next rv" href="{next_slug}.html"><span><small>下一个场景 · {next_no} / 06</small><b>{next_title}</b></span><i>→</i></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="wordmark" aria-hidden="true"><span>H</span><span>E</span><span>N</span><span>G</span><span>T</span><span>O</span><span>N</span><span>G</span><span class="gap"></span><span>A</span><span>I</span></div>
-    <div class="footer-row mono">
-      <span>蘅桐智算 · 企业级 AI / Agent 落地咨询</span>
-      <span>© 2026 HENGTONG AI</span>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap"><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
 
-<script src="../js/site.js"></script>
+<script>
+(function () {{
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if (/[?&]still/.test(location.search) || !('IntersectionObserver' in window)) {{ rv.forEach(function (e) {{ e.classList.add('in'); }}); return; }}
+  var io = new IntersectionObserver(function (es) {{ es.forEach(function (x) {{ if (x.isIntersecting) {{ x.target.classList.add('in'); io.unobserve(x.target); }} }}); }}, {{ threshold: .12 }});
+  rv.forEach(function (e) {{ io.observe(e); }});
+}})();
+</script>
 </body>
 </html>
 """
 
-FLOW = """      <div class="flow" data-flow="{i}"{hidden}>
-        <div class="node"><span class="mono" style="color:var(--muted)">输入 / Input</span><p>{inp}</p></div>
-        <i class="wire"></i>
-        <div class="node agent"><span class="mono red">{name}</span><p>{act}</p></div>
-        <i class="wire"></i>
-        <div class="node"><span class="mono" style="color:var(--muted)">输出 / Output</span><p>{out}</p></div>
-      </div>"""
+FLOW = """        <div class="srow"><div class="snode"><small>输入</small>{inp}</div><i class="sline" style="--d:{d1}s"></i><div class="snode ag"><b>{name}</b>{act}</div><i class="sline" style="--d:{d2}s"></i><div class="snode out"><small>输出</small>{out}</div></div>"""
 
 
 def main():
     out_dir = ROOT / "scenarios"
     out_dir.mkdir(exist_ok=True)
     e = html.escape
+    hues = (190, 225, 262)
     for idx, s in enumerate(SCENARIOS):
         nxt = SCENARIOS[(idx + 1) % len(SCENARIOS)]
+        x = EXTRA[s["slug"]]
+        st = x["story"]
+        steps = "\n".join(f'        <div><small>0{i} · {e(a)}</small><p>{e(b)}</p></div>' for i, (a, b) in enumerate(x["steps"], 1))
+        flow = "\n".join(f'          <li><span class="no">{e(a)}</span><p>{e(b)}</p></li>' for a, b in st["flow"])
+        metrics = "".join(f"<span>{e(m)}</span>" for m in st["metrics"])
+        deploy = "\n".join(f'        <div><small>{e(a)}</small><b>{e(b)}</b></div>' for a, b in x["deploy"])
         pains = "\n".join(
-            f'          <li data-reveal><b>{n:02d}</b><span>{e(p)}</span></li>' for n, p in enumerate(s["pains"], 1)
-        )
-        tabs = "\n".join(
-            f'        <button class="chip" data-tab="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(c[0])}</button>'
-            for i, c in enumerate(s["cases"])
+            f'        <div class="card" style="--h:{hues[n - 1]}"><div class="no">{n:02d}</div><h3>{e(p)}</h3><p>{e(x["pain_desc"][n - 1])}</p></div>'
+            for n, p in enumerate(s["pains"], 1)
         )
         flows = "\n".join(
-            FLOW.format(i=i, hidden="" if i == 0 else " hidden", name=e(c[0]), inp=e(c[1]), act=e(c[2]), out=e(c[3]))
+            FLOW.format(name=e(c[0]), inp=e(c[1]), act=e(c[2]), out=e(c[3]), d1=i * .5, d2=i * .5 + 1.3)
             for i, c in enumerate(s["cases"])
         )
         page = PAGE.format(
-            title=e(s["title"]), lead=e(s["lead"]), no=f"{idx + 1:02d}", pains=pains, solution=e(s["solution"]),
-            tabs=tabs, flows=flows, hardware=e(s["hardware"]),
+            css=CSS, slug=s["slug"], title=e(s["title"]), lead=e(s["lead"]), no=f"{idx + 1:02d}", pains=pains,
+            solution=e(s["solution"]), flows=flows, hardware=e(s["hardware"]), steps=steps, flow=flow, metrics=metrics, deploy=deploy,
+            who=e(st["who"]), before=e(st["before"]), after=e(st["after"]),
             next_slug=nxt["slug"], next_no=f"{(idx + 1) % len(SCENARIOS) + 1:02d}", next_title=e(nxt["title"]),
         )
         (out_dir / f'{s["slug"]}.html').write_text(page, encoding="utf-8")
