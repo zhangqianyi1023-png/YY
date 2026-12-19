@@ -1,0 +1,9 @@
+图片来源：Unsplash 免费图库（许可说明 unsplash.com/license）
+下载地址格式：https://images.unsplash.com/<编号>
+
+enterprise.jpg       photo-1541746972996-4e0b0f43e02a
+aigc.jpg             photo-1632187981988-40f3cbaeef5e
+finance.jpg          photo-1651341050677-24dba59ce0fd
+supply-chain.jpg     photo-1769837496184-32831581c55a
+ecommerce-ads.jpg    photo-1774682060997-f8959850a7d4
+global.jpg           photo-1663160055679-7b7fecb4468f
