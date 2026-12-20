@@ -72,6 +72,8 @@
 
   .shead { text-align: center; margin-bottom: clamp(32px, 5.4vh, 54px); }
   .shead h2 { font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
+  .shead h2, .shead p { text-wrap: balance; }
+  .nb { white-space: nowrap; }
   .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
@@ -176,7 +178,7 @@
 <main>
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>落地之前，通常卡在这里</h2></div>
+      <div class="shead rv"><h2>落地之前，<span class="nb">通常卡在这里</span></h2></div>
       <div class="cards rv">
         <div class="card" style="--h:190"><div class="no">01</div><h3>素材消耗快，制作跟不上测试节奏</h3><p>一组素材跑上几天就衰退，设计团队永远在赶下一批。</p></div>
         <div class="card" style="--h:225"><div class="no">02</div><h3>多平台多账户，数据口径不一</h3><p>每个平台对点击和转化的定义都不一样，汇总一次要对半天的数。</p></div>
@@ -198,7 +200,7 @@
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>交付什么，需要你准备什么</h2></div>
+      <div class="shead rv"><h2>交付什么，<span class="nb">需要你准备什么</span></h2></div>
       <div class="lists rv">
         <div><h3>我们交付</h3><ol>
           <li><i>01</i>各平台统一后的数据口径与指标定义</li>
@@ -228,7 +230,7 @@
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>一次落地，是这样发生的</h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
+      <div class="shead rv"><h2>一次落地，<span class="nb">是这样发生的</span></h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
       <div class="story rv">
         <div class="bg"><div class="no">场景推演</div><h3>一个在三个平台同时投放的家居品牌</h3><p>投手每天在几个后台之间来回切换。表现下滑的素材往往要多烧一两天预算才被换掉，而新素材要排队等设计。</p><div class="after"><small>落地之后</small><b>素材、投放和复盘不再是三件事，而是一个每天转一圈的循环。</b></div></div>
         <ol class="tl">
@@ -262,7 +264,7 @@
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
+      <div class="shead rv"><h2>聊聊你的业务，<span class="nb">看 AI 落在哪里</span></h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
     </div>
   </section>
 </main>

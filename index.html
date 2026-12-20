@@ -162,7 +162,9 @@
   .spin .wrap { width: 100%; }
   .shead { text-align: center; margin-bottom: clamp(36px, 6vh, 60px); }
   .spin .shead { margin-bottom: clamp(28px, 4.9vh, 44px); }
-  .shead .alink { font-size: inherit; margin-left: 6px; }
+  .shead .alink { font-size: inherit; margin-left: 6px; white-space: nowrap; }
+  .shead h2, .shead p { text-wrap: balance; }
+  .nb { white-space: nowrap; }
   .shead h2 { margin: 0; font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
   .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
   .sgrid { display: grid; grid-template-columns: minmax(0, 1fr) min(48.3vw, calc((100vh - 300px) * 16 / 9), 900px) minmax(0, 1fr); align-items: stretch; }
@@ -311,6 +313,7 @@
   .bigword .lit2 text { fill: #eef2ff; }
   .bigword .ring { position: absolute; left: var(--px); top: var(--py); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(190, 205, 255, .7), inset 0 0 40px rgba(150, 175, 255, .25), inset 18px 22px 40px rgba(255, 255, 255, .13), 0 0 70px rgba(110, 150, 255, .28), 0 18px 50px rgba(0, 0, 0, .5); pointer-events: none; }
   .bigword .lit2, .bigword .lit2 svg, .bigword .ring { transition: clip-path .5s cubic-bezier(.2,.8,.2,1), background .5s, transform-origin .5s cubic-bezier(.2,.8,.2,1), left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1); }
+  @media (max-width: 760px) { .bigword .lit2, .bigword .ring { display: none; } .bigword text { fill: #2f3450; } }
   .bigword.live .lit2, .bigword.live .lit2 svg, .bigword.live .ring { transition: none; }
 
   @media (max-width: 900px) {
@@ -426,7 +429,7 @@
 
 <section class="sec" id="process">
   <div class="wrap">
-    <div class="shead rv"><h2>三步，把 AI 落到业务里</h2></div>
+    <div class="shead rv"><h2>三步，<span class="nb">把 AI 落到业务里</span></h2></div>
     <div class="flow rv" id="flow">
       <div class="fstep" style="--h:190"><div class="no">01 · 业务诊断</div><h3>先看清业务，<br>再谈 AI</h3><p>梳理业务流程，评估算力与硬件配套，给出<b>软硬件一体的落地方案</b>。</p><div class="outp"><small>产出</small><span>落地方案</span><i>→</i></div></div>
       <div class="fstep" style="--h:225"><div class="no">02 · 行业定制</div><h3>为你的行业，<br>定制专属 Agent</h3><p>针对你所在的行业场景，定制<b>专属 Agent 系统</b>与智能化方案，并配套适配的硬件部署。</p><div class="outp"><small>产出</small><span>专属 Agent 系统</span><i>→</i></div></div>
@@ -437,7 +440,7 @@
 
 <section class="sec" id="industries">
   <div class="strack" id="strack"><div class="spin"><div class="wrap">
-    <div class="shead"><h2>六大场景，各有专属 Agent</h2><div class="stabs" id="stabs" role="tablist" aria-label="行业场景"></div></div>
+    <div class="shead"><h2>六大场景，<span class="nb">各有专属 Agent</span></h2><div class="stabs" id="stabs" role="tablist" aria-label="行业场景"></div></div>
     <div class="sgrid">
       <div class="wheel" id="wheel"></div>
       <div class="stage" id="stage"></div>
@@ -449,7 +452,7 @@
 
 <section class="sec" id="stack">
   <div class="wrap">
-    <div class="shead rv"><h2>从算力到场景，一个团队负责到底</h2><p>AI 落地不只是软件问题。我们把四层一起交付，避免多方对接、互相等待。</p></div>
+    <div class="shead rv"><h2>从算力到场景，<span class="nb">一个团队负责到底</span></h2><p>AI 落地不只是软件问题。我们把四层一起交付，避免多方对接、互相等待。</p></div>
     <div class="stack rv">
       <div class="layers" id="layers">
         <button data-l="3"><b>04</b><h3>业务场景</h3><p>方案从业务流程出发，按行业场景定制，而不是从某个模型或产品出发。</p></button>
@@ -466,7 +469,7 @@
 
 <section class="sec" id="standards">
   <div class="wrap">
-    <div class="shead rv"><h2>结果，是唯一的交付物</h2><p>项目是否成功，用这四条来衡量。</p></div>
+    <div class="shead rv"><h2>结果，<span class="nb">是唯一的交付物</span></h2><p>项目是否成功，用这四条来衡量。</p></div>
     <ul class="lit" id="lit">
       <li><span class="k">01</span><span class="s">系统上线，<br>团队每天在用</span><div class="c"><b>落地</b><span>系统上线，并被业务团队在日常工作中持续使用。</span></div></li>
       <li><span class="k">02</span><span class="s">同一口径，<br>效率前后可比</span><div class="c"><b>提效</b><span>流程周期与人工投入的前后变化，用同一口径对比。</span></div></li>
@@ -479,14 +482,14 @@
 
 <section class="sec" id="partners">
   <div class="wrap">
-    <div class="shead rv"><h2>和伙伴一起，交付更完整的方案</h2><p>按行业与场景交付的落地方案（企业名称为示例）。<a class="alink" href="#contact">成为合作伙伴</a></p></div>
+    <div class="shead rv"><h2>和伙伴一起，<span class="nb">交付更完整的方案</span></h2><p>按行业与场景交付的落地方案（企业名称为示例）。<a class="alink" href="#contact">成为合作伙伴</a></p></div>
   </div>
   <div class="marq" aria-label="行业落地方案"><div><figure class="pcard"><div class="ph"><i>岚</i><span>岚川重工</span></div><figcaption><em>装备制造</em><b>合同智能预审</b></figcaption></figure><figure class="pcard"><div class="ph"><i>衡</i><span>衡屿资本</span></div><figcaption><em>金融</em><b>研报要点提取</b></figcaption></figure><figure class="pcard"><div class="ph"><i>朔</i><span>朔北供应链</span></div><figcaption><em>供应链</em><b>订单延误预警</b></figcaption></figure><figure class="pcard"><div class="ph"><i>栖</i><span>栖禾电商</span></div><figcaption><em>电商</em><b>广告素材批量生成</b></figcaption></figure><figure class="pcard"><div class="ph"><i>远</i><span>远屿出海</span></div><figcaption><em>跨境出海</em><b>多语言客服</b></figcaption></figure><figure class="pcard"><div class="ph"><i>青</i><span>青柚内容</span></div><figcaption><em>品牌内容</em><b>内容生产流水线</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>岚</i><span>岚川重工</span></div><figcaption><em>装备制造</em><b>合同智能预审</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>衡</i><span>衡屿资本</span></div><figcaption><em>金融</em><b>研报要点提取</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>朔</i><span>朔北供应链</span></div><figcaption><em>供应链</em><b>订单延误预警</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栖</i><span>栖禾电商</span></div><figcaption><em>电商</em><b>广告素材批量生成</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>远</i><span>远屿出海</span></div><figcaption><em>跨境出海</em><b>多语言客服</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>青</i><span>青柚内容</span></div><figcaption><em>品牌内容</em><b>内容生产流水线</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>岚</i><span>岚川重工</span></div><figcaption><em>装备制造</em><b>合同智能预审</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>衡</i><span>衡屿资本</span></div><figcaption><em>金融</em><b>研报要点提取</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>朔</i><span>朔北供应链</span></div><figcaption><em>供应链</em><b>订单延误预警</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栖</i><span>栖禾电商</span></div><figcaption><em>电商</em><b>广告素材批量生成</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>远</i><span>远屿出海</span></div><figcaption><em>跨境出海</em><b>多语言客服</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>青</i><span>青柚内容</span></div><figcaption><em>品牌内容</em><b>内容生产流水线</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>岚</i><span>岚川重工</span></div><figcaption><em>装备制造</em><b>合同智能预审</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>衡</i><span>衡屿资本</span></div><figcaption><em>金融</em><b>研报要点提取</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>朔</i><span>朔北供应链</span></div><figcaption><em>供应链</em><b>订单延误预警</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栖</i><span>栖禾电商</span></div><figcaption><em>电商</em><b>广告素材批量生成</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>远</i><span>远屿出海</span></div><figcaption><em>跨境出海</em><b>多语言客服</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>青</i><span>青柚内容</span></div><figcaption><em>品牌内容</em><b>内容生产流水线</b></figcaption></figure></div><div class="rev"><figure class="pcard"><div class="ph"><i>济</i><span>济棠医药</span></div><figcaption><em>医药流通</em><b>企业知识问答</b></figcaption></figure><figure class="pcard"><div class="ph"><i>筑</i><span>筑岳建设</span></div><figcaption><em>工程建设</em><b>合同风险审阅</b></figcaption></figure><figure class="pcard"><div class="ph"><i>禾</i><span>禾邻零售</span></div><figcaption><em>连锁零售</em><b>智能补货</b></figcaption></figure><figure class="pcard"><div class="ph"><i>知</i><span>知砚教育</span></div><figcaption><em>教育</em><b>课程助教</b></figcaption></figure><figure class="pcard"><div class="ph"><i>澄</i><span>澄朔能源</span></div><figcaption><em>能源</em><b>经营分析周报</b></figcaption></figure><figure class="pcard"><div class="ph"><i>栈</i><span>栈云软件</span></div><figcaption><em>软件</em><b>研发提效</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>济</i><span>济棠医药</span></div><figcaption><em>医药流通</em><b>企业知识问答</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>筑</i><span>筑岳建设</span></div><figcaption><em>工程建设</em><b>合同风险审阅</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>禾</i><span>禾邻零售</span></div><figcaption><em>连锁零售</em><b>智能补货</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>知</i><span>知砚教育</span></div><figcaption><em>教育</em><b>课程助教</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>澄</i><span>澄朔能源</span></div><figcaption><em>能源</em><b>经营分析周报</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栈</i><span>栈云软件</span></div><figcaption><em>软件</em><b>研发提效</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>济</i><span>济棠医药</span></div><figcaption><em>医药流通</em><b>企业知识问答</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>筑</i><span>筑岳建设</span></div><figcaption><em>工程建设</em><b>合同风险审阅</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>禾</i><span>禾邻零售</span></div><figcaption><em>连锁零售</em><b>智能补货</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>知</i><span>知砚教育</span></div><figcaption><em>教育</em><b>课程助教</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>澄</i><span>澄朔能源</span></div><figcaption><em>能源</em><b>经营分析周报</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栈</i><span>栈云软件</span></div><figcaption><em>软件</em><b>研发提效</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>济</i><span>济棠医药</span></div><figcaption><em>医药流通</em><b>企业知识问答</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>筑</i><span>筑岳建设</span></div><figcaption><em>工程建设</em><b>合同风险审阅</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>禾</i><span>禾邻零售</span></div><figcaption><em>连锁零售</em><b>智能补货</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>知</i><span>知砚教育</span></div><figcaption><em>教育</em><b>课程助教</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>澄</i><span>澄朔能源</span></div><figcaption><em>能源</em><b>经营分析周报</b></figcaption></figure><figure class="pcard" aria-hidden="true"><div class="ph"><i>栈</i><span>栈云软件</span></div><figcaption><em>软件</em><b>研发提效</b></figcaption></figure></div></div>
 </section>
 
 <section class="sec" id="contact">
   <div class="wrap">
-    <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p></div>
+    <div class="shead rv"><h2>聊聊你的业务，<span class="nb">看 AI 落在哪里</span></h2><p>三句话说清需求，一个工作日内有人联系你。</p></div>
     <div class="talk rv">
       <div class="tl">
       <div class="turn"><i class="av" aria-hidden="true">蘅</i><div><small>蘅桐顾问</small><p class="bub">你好，先聊聊你的业务。你最关注哪些场景？</p><div class="chips" data-g="scene"><button class="chip" aria-pressed="false">AI 企业落地</button><button class="chip" aria-pressed="false">AIGC</button><button class="chip" aria-pressed="false">金融</button><button class="chip" aria-pressed="false">供应链 / 供应商</button><button class="chip" aria-pressed="false">电商广告</button><button class="chip" aria-pressed="false">出海咨询</button></div></div></div>
@@ -499,7 +502,7 @@
       <div id="out">
         <div class="ask me">
           <small>你的需求</small>
-          <p class="bub mine say" id="say" aria-live="polite">在左侧选择场景与服务，这里会替你写好一句需求。</p>
+          <p class="bub mine say" id="say" aria-live="polite">选好场景与服务，这里会替你写好一句需求。</p>
           <div class="sendrow"><p class="fine">发送后，顾问会在一个工作日内联系你。</p><button class="btn primary" id="send" type="submit" form="lead">发送给顾问</button></div>
           <p class="hint" id="hint" role="alert"></p>
         </div>
@@ -548,7 +551,7 @@
     wheel.innerHTML = D.map(function (x, i) { return '<button class="wcard"><small>0' + (i + 1) + '</small><span>' + x.t + '</span></button>'; }).join('');
     copy.innerHTML = '<p class="cnt"><b id="scnt">01</b> / 0' + n + '</p><div id="sbody"></div>';
     $('stabs').innerHTML = D.map(function (x) { return '<button role="tab">' + x.t + '</button>'; }).join('');
-    $('smob').innerHTML = '<div class="shead"><h2>六大场景，各有专属 Agent</h2></div>' + D.map(function (x, i) { return '<div><div class="scopy"><p class="cnt"><b>0' + (i + 1) + '</b> / 0' + n + '</p>' + body(x) + '</div><div class="stage">' + rows(x) + '</div></div>'; }).join('');
+    $('smob').innerHTML = '<div class="shead"><h2>六大场景，<span class="nb">各有专属 Agent</span></h2></div>' + D.map(function (x, i) { return '<div><div class="scopy"><p class="cnt"><b>0' + (i + 1) + '</b> / 0' + n + '</p>' + body(x) + '</div><div class="stage">' + rows(x) + '</div></div>'; }).join('');
     var cards = $$('#wheel .wcard'), bars = $$('#stabs button'), sbody = $('sbody');
     function show(i) {
       if (i === cur) return; cur = i;
@@ -666,7 +669,7 @@
     if (!sc.length && !nd.length) return '';
     return '你好，我们' + (sc.length ? '关注' + sc.join('、') + '场景' : '想了解 AI 落地') + (nd.length ? '，希望了解' + nd.join('、') : '') + '，想预约一次咨询。';
   }
-  function build() { say.textContent = sentence() || '在左侧选择场景与服务，这里会替你写好一句需求。'; }
+  function build() { say.textContent = sentence() || '选好场景与服务，这里会替你写好一句需求。'; }
   $$('.chip').forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); build(); }); });
   $$('#lead input').forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('bad'); hint.textContent = ''; }); });
   function receipt(sent) {

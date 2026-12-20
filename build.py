@@ -241,6 +241,8 @@ CSS = """
 
   .shead { text-align: center; margin-bottom: clamp(32px, 5.4vh, 54px); }
   .shead h2 { font-size: clamp(30px, 3.34vw, 48px); font-weight: 600; line-height: 1.17; letter-spacing: -.01em; color: #f5f6fb; }
+  .shead h2, .shead p { text-wrap: balance; }
+  .nb { white-space: nowrap; }
   .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
@@ -354,7 +356,7 @@ PAGE = """<!DOCTYPE html>
 <main>
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>落地之前，通常卡在这里</h2></div>
+      <div class="shead rv"><h2>落地之前，<span class="nb">通常卡在这里</span></h2></div>
       <div class="cards rv">
 {pains}
       </div>
@@ -372,7 +374,7 @@ PAGE = """<!DOCTYPE html>
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>交付什么，需要你准备什么</h2></div>
+      <div class="shead rv"><h2>交付什么，<span class="nb">需要你准备什么</span></h2></div>
       <div class="lists rv">
         <div><h3>我们交付</h3><ol>
 {deliver}
@@ -395,7 +397,7 @@ PAGE = """<!DOCTYPE html>
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>一次落地，是这样发生的</h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
+      <div class="shead rv"><h2>一次落地，<span class="nb">是这样发生的</span></h2><p>以一个典型场景为例，推演从诊断到复用的过程</p></div>
       <div class="story rv">
         <div class="bg"><div class="no">场景推演</div><h3>{who}</h3><p>{before}</p><div class="after"><small>落地之后</small><b>{after}</b></div></div>
         <ol class="tl">
@@ -424,7 +426,7 @@ PAGE = """<!DOCTYPE html>
 
   <section class="sec">
     <div class="wrap">
-      <div class="shead rv"><h2>聊聊你的业务，看 AI 落在哪里</h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
+      <div class="shead rv"><h2>聊聊你的业务，<span class="nb">看 AI 落在哪里</span></h2><p>三句话说清需求，一个工作日内有人联系你。</p><div class="cta"><a class="btn primary" href="../index.html#contact">预约咨询</a></div></div>
     </div>
   </section>
 </main>
