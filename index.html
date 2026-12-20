@@ -7,9 +7,9 @@
 <title>蘅桐智算 HENGTONG AI｜企业级 AI Agent 落地服务商</title>
 <style>
   :root {
-    --bg: #04050c;
+    --bg: #11152b;
     --fg: #f1f3ff;
-    --muted: #8d95b6;
+    --muted: #b6bedb;
     --line: rgba(160, 180, 255, .16);
     --blue: #5b7cff;
     --cyan: #6fe3ff;
@@ -21,6 +21,7 @@
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none; background: radial-gradient(70vw 50vh at 50% -8%, rgba(96, 124, 255, .25), transparent 70%), radial-gradient(60vw 46vh at 100% 100%, rgba(120, 110, 255, .15), transparent 70%); }
   ul, ol { list-style: none; }
   .pad { padding-left: clamp(20px, 5vw, 84px); padding-right: clamp(20px, 5vw, 84px); }
 
@@ -28,14 +29,14 @@
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
       radial-gradient(52vw 22vw at 28% 47%, rgba(90, 130, 255, .12), transparent 70%),
       radial-gradient(52vw 22vw at 74% 47%, rgba(110, 120, 255, .12), transparent 70%); }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(36vw 34vh at 50% 47%, rgba(4,5,12,.84), rgba(4,5,12,.5) 60%, transparent 100%); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(36vw 34vh at 50% 47%, rgba(17, 21, 43,.84), rgba(17, 21, 43,.5) 60%, transparent 100%); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
 
   /* nav */
   .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
   .brand b { display: block; font-size: 21px; letter-spacing: .06em; }
   .brand i { display: block; font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: .36em; margin-top: 5px; }
-  .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
   .top nav a { padding: 8px 18px; border-radius: 999px; font-size: 14px; color: #c9cfea; transition: background .3s, color .3s; }
   .top nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
   .cta-top { padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: #f5f6fb; color: #0d0f1b; transition: background .3s; }
@@ -43,7 +44,7 @@
 
   /* reading path */
   .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 2vh; padding-bottom: 4vh; }
-  .who { font-size: clamp(16px, 1.4vw, 21px); font-weight: 600; letter-spacing: .08em; color: #8690b2; }
+  .who { font-size: clamp(16px, 1.4vw, 21px); font-weight: 600; letter-spacing: .08em; color: #b6bedb; }
   h1 { font-size: clamp(38px, 5vw, 76px); font-weight: 600; line-height: 1.2; letter-spacing: .02em; margin: clamp(26px, 4.4vh, 46px) 0 clamp(28px, 4.8vh, 50px); color: #f5f6fb; }
   h1 .ln { display: block; overflow: hidden; padding-bottom: .1em; }
   h1 .ln > span { display: block; transform: translateY(105%); background: linear-gradient(100deg, #ffffff 0%, #ffffff 38%, #7c86ab 50%, #ffffff 62%, #ffffff 100%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: up 1.3s cubic-bezier(.16,1,.3,1) .15s forwards, sheen 4.2s cubic-bezier(.45,0,.2,1) .9s forwards; }
@@ -67,16 +68,16 @@
   .cta .btn.primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 10px 34px rgba(80, 112, 255, .36); }
   .cta .btn.ghost { padding: 11px 24px; color: #c9cfea; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background .3s, color .3s; }
   .cta .btn.ghost::after { content: none; }
-  .cta .btn.ghost:hover { background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; }
+  .cta .btn.ghost:hover { background: rgba(255, 255, 255, .15); color: #fff; text-decoration: none; }
 
   /* a row of round capsules sliding under the hero: round icon on the left, label on the right */
   .pills { overflow: hidden; padding: 0 0 clamp(20px, 3vh, 30px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .pills > div { display: flex; gap: 22px; width: max-content; animation: pills 60s linear infinite; }
   .pills:hover > div { animation-play-state: paused; }
   @keyframes pills { to { transform: translateX(calc(-50% - 11px)); } }
-  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 8px 24px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, .07); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 15px; color: #c9cfea; white-space: nowrap; transition: background .3s, color .3s; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 8px 24px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 15px; color: #c9cfea; white-space: nowrap; transition: background .3s, color .3s; }
   .pill:hover { background: rgba(255, 255, 255, .14); color: #fff; }
-  .pill i { flex: none; width: 32px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .1); }
+  .pill i { flex: none; width: 32px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .14); }
   .pill svg { width: 52%; fill: none; stroke: #e6eaff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 900px) {
@@ -101,7 +102,7 @@
 
   /* ── 共用：说明文字、蓝色文字链接 ── */
   .ahead + .asub { margin-top: calc(-1 * clamp(18px, 3.6vh, 40px)); }
-  .asub { max-width: 34em; margin-bottom: clamp(32px, 5vh, 56px); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.6; color: #8690b2; }
+  .asub { max-width: 34em; margin-bottom: clamp(32px, 5vh, 56px); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.6; color: #b6bedb; }
   .alink { font-size: clamp(15px, 1.15vw, 17px); color: #86b4ff; }
   .alink::after { content: " ›"; }
   .alink:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -114,39 +115,39 @@
   .marq > div { gap: 16px; animation-duration: 90s; }
   .marq > div.rev { margin-top: 16px; animation-direction: reverse; }
   .marq:hover > div { animation-play-state: paused; }
-  .pcard { position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; width: clamp(200px, 17vw, 248px); aspect-ratio: 1.5; margin: 0; padding: 18px 20px; border-radius: 22px; background: radial-gradient(100% 90% at var(--gx, 15%) 0%, rgba(96, 128, 255, .2), transparent 64%), linear-gradient(180deg, #111426, #0b0d18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+  .pcard { position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; width: clamp(200px, 17vw, 248px); aspect-ratio: 1.5; margin: 0; padding: 18px 20px; border-radius: 22px; background: radial-gradient(100% 90% at var(--gx, 15%) 0%, rgba(96, 128, 255, .2), transparent 64%), linear-gradient(180deg, #272d54, #1e2342); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
   .pcard:nth-child(3n + 2) { --gx: 85%; }
   .pcard:nth-child(3n) { --gx: 50%; }
   .pcard:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(170, 190, 255, .35); }
   .pcard .mk { display: none; }
-  .pcard .tag { position: absolute; right: 16px; top: 18px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-style: normal; font-size: 11px; letter-spacing: .08em; color: #7d86a8; }
+  .pcard .tag { position: absolute; right: 16px; top: 18px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .13); font-style: normal; font-size: 11px; letter-spacing: .08em; color: #aeb6d4; }
   .pcard figcaption { display: contents; }
-  .pcard em { order: -1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 600; color: #f5f6fb; background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-  .pcard b { margin-top: auto; font-size: clamp(15px, 1.15vw, 17px); font-weight: 600; color: #f5f6fb; }
-  .pcard figcaption span { margin-top: 3px; font-size: 12.5px; color: #8690b2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcard em { order: -1; align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-style: normal; font-size: 12.5px; font-weight: 500; color: #c9cfea; background: rgba(255, 255, 255, .1); }
+  .pcard b { margin-top: auto; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; line-height: 1.35; color: #f5f6fb; }
+  .pcard figcaption span { margin-top: 3px; font-size: 12.5px; color: #b6bedb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ── 服务流程：三块大圆角面板；指到一块，它微微放大、光跟着指针走，另外两块退后 ── */
-  .ahead { text-wrap: balance; margin-bottom: clamp(36px, 6vh, 64px); font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; line-height: 1.16; letter-spacing: -.015em; color: #6c7391; }
+  .ahead { text-wrap: balance; margin-bottom: clamp(36px, 6vh, 64px); font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; line-height: 1.16; letter-spacing: -.015em; color: #a0a8c5; }
   .ahead b { font-weight: 600; color: #f5f6fb; margin-right: .5em; }
   .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.2vw, 20px); }
-  .fstep { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(300px, 40vh, 370px); padding: clamp(26px, 2.4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+  .fstep { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(300px, 40vh, 370px); padding: clamp(26px, 2.4vw, 40px); border-radius: 28px; background: linear-gradient(180deg, #272d54, #1e2342); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
   .fstep::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at var(--mx, 78%) var(--my, 108%), hsl(var(--h, 225) 80% 62% / .24), transparent 70%); opacity: .5; transition: opacity .5s; pointer-events: none; }
   .fstep > * { position: relative; }
   .flow:hover .fstep:not(:hover) { opacity: .55; transform: scale(.985); }
   .fstep:hover { transform: scale(1.018); }
   .fstep:hover::before { opacity: .9; }
-  .fstep .no { align-self: flex-start; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); font-size: 13px; font-weight: 500; color: #c9cfea; }
+  .fstep .no { align-self: flex-start; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: 13px; font-weight: 500; color: #c9cfea; }
   .fstep h3 { margin: 20px 0 14px; font-size: clamp(23px, 2.2vw, 33px); font-weight: 600; line-height: 1.24; letter-spacing: -.01em; color: #f5f6fb; }
-  .fstep p { margin-bottom: 24px; max-width: 22em; font-size: clamp(15px, 1.1vw, 16.5px); line-height: 1.75; color: #8690b2; }
+  .fstep p { margin-bottom: 24px; max-width: 22em; font-size: clamp(15px, 1.1vw, 16.5px); line-height: 1.75; color: #b6bedb; }
   .fstep p b { font-weight: 500; color: #e4e8fa; }
-  .fstep .outp { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .fstep .outp { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); }
   .fstep p + .outp { margin-top: auto; }
-  .fstep .outp small { font-size: 13px; color: #7d86a8; }
+  .fstep .outp small { font-size: 13px; color: #aeb6d4; }
   .fstep .outp span { font-size: clamp(15px, 1.15vw, 17px); font-weight: 500; color: #f5f6fb; }
-  .fstep .outp i { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; color: #f5f6fb; background: rgba(255, 255, 255, .1); transition: background .4s, color .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .fstep .outp i { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; color: #f5f6fb; background: rgba(255, 255, 255, .14); transition: background .4s, color .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
   .fstep:hover .outp i { background: #f5f6fb; color: #0d0f1b; transform: translateX(4px); }
   /* every panel gets the same hairline edge so it reads against the black */
-  .fstep, .stage, .talk { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .fstep, .stage, .talk { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); }
 
   /* ── 行业方案：整屏固定，滚动依次看六个行业。左边一摞卡片像转轮一样转，中间是这个行业的三条 Agent 流程，右边是说明 ── */
   #industries { padding: 0; }
@@ -160,17 +161,17 @@
   .shead p { margin-top: 12px; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, .65); }
   .sgrid { display: grid; grid-template-columns: minmax(0, 1fr) min(48.3vw, calc((100vh - 300px) * 16 / 9), 900px) minmax(0, 1fr); align-items: stretch; }
   .wheel { position: relative; }
-  .wcard { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; right: clamp(40px, 5.6vw, 81px); top: 50%; width: clamp(140px, 13.9vw, 230px); aspect-ratio: 16 / 9; padding: 14px 16px; border-radius: 24px; background: #0d0f1b; display: flex; align-items: flex-end; transform: translateY(-50%) var(--tf, translate(0, 0)); opacity: var(--op, 0); transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s, background .5s; }
+  .wcard { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; right: clamp(40px, 5.6vw, 81px); top: 50%; width: clamp(140px, 13.9vw, 230px); aspect-ratio: 16 / 9; padding: 14px 16px; border-radius: 24px; background: #1f2444; display: flex; align-items: flex-end; transform: translateY(-50%) var(--tf, translate(0, 0)); opacity: var(--op, 0); transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s, background .5s; }
   .wcard small { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .5); }
   .wcard span { position: relative; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; color: #c9cfea; white-space: nowrap; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); }
   .wcard.on { background: #1b1f38; }
   .wcard.on small, .wcard.on span { color: #fff; }
   .wcard.on::after { content: "→"; position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); font-size: 15px; color: #f5f6fb; }
-  .stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; padding: clamp(18px, 2vw, 32px); border-radius: 28px; background: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 22px 22px, #0d0f1b; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.6vh, 18px); }
+  .stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; padding: clamp(18px, 2vw, 32px); border-radius: 28px; background: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1.5px) 0 0 / 22px 22px, #1f2444; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.6vh, 18px); }
   .srow { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center; }
-  .snode { padding: 13px 16px; border-radius: 16px; background: #14172a; font-size: clamp(13px, 1vw, 15px); line-height: 1.55; color: #a3acca; }
-  .snode small { display: block; margin-bottom: 3px; font-size: 12px; color: #6c7391; }
-  .snode.ag { background: #222850; color: #c9d1f2; }
+  .snode { padding: 13px 16px; border-radius: 16px; background: #2c3259; font-size: clamp(13px, 1vw, 15px); line-height: 1.55; color: #c8cee5; }
+  .snode small { display: block; margin-bottom: 3px; font-size: 12px; color: #a0a8c5; }
+  .snode.ag { background: #3c4585; color: #c9d1f2; }
   .snode.ag b { display: block; margin-bottom: 3px; font-size: clamp(14.5px, 1.12vw, 16.5px); font-weight: 600; color: #fff; }
   .snode.out { color: #f5f6fb; }
   .sline { position: relative; width: clamp(16px, 2.2vw, 38px); height: 1px; background: rgba(255, 255, 255, .2); }
@@ -180,16 +181,18 @@
   .scopy .cnt { font-size: 12px; line-height: 18px; letter-spacing: .16em; color: rgba(255, 255, 255, .35); font-variant-numeric: tabular-nums; }
   .scopy .cnt b { font-weight: 500; color: #8fa0ff; }
   .stabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px clamp(20px, 2.6vw, 40px); margin-top: clamp(16px, 2.4vh, 22px); }
-  .stabs button { all: unset; cursor: pointer; position: relative; padding: 6px 0 9px; font-size: clamp(14px, 1.12vw, 16px); color: #7d86a8; white-space: nowrap; transition: color .4s; }
+  .stabs button { all: unset; cursor: pointer; position: relative; padding: 6px 0 9px; font-size: clamp(14px, 1.12vw, 16px); color: #aeb6d4; white-space: nowrap; transition: color .4s; }
   .stabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; border-radius: 2px; background: #f5f6fb; transform: scaleX(0); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .stabs button:hover { color: #c9cfea; }
   .stabs button.on { color: #f5f6fb; }
   .stabs button.on::after { transform: scaleX(1); }
   .scopy h3 { margin-top: 20px; font-size: clamp(22px, 2.08vw, 30px); font-weight: 600; line-height: 1.2; color: #fff; white-space: nowrap; }
-  .scopy p.d { margin-top: 12px; min-height: 72px; font-size: 15px; line-height: 24px; color: rgba(255, 255, 255, .75); }
-  .scopy ul { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); display: grid; gap: 10px; }
-  .scopy li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 21px; color: rgba(255, 255, 255, .85); }
-  .scopy li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #8fa0ff; }
+  .scopy p.d { margin-top: 12px; font-size: 15px; line-height: 24px; color: rgba(255, 255, 255, .75); }
+  .scopy ul { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); display: grid; gap: 12px; }
+  .scopy li { position: relative; padding-left: 16px; }
+  .scopy li b { display: block; font-size: 14.5px; font-weight: 600; line-height: 21px; color: #f5f6fb; }
+  .scopy li span { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; color: rgba(255, 255, 255, .6); }
+  .scopy li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #8fa0ff; }
   .scopy .alink { display: inline-block; margin-top: 22px; font-size: 14px; }
   .swap > * { animation: irise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--k, 0) * 90ms); }
   @keyframes irise { from { opacity: 0; transform: translateY(22px); } }
@@ -200,15 +203,15 @@
   .smob { display: none; }
 
   /* ── 软硬件一体：一整块面板，左边四层列表，右边立体层，两边同步 ── */
-  .stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #272d54, #1e2342); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); }
   .layers { display: flex; flex-direction: column; padding: clamp(14px, 1.6vw, 26px) 0 clamp(14px, 1.6vw, 26px) clamp(26px, 2.4vw, 40px); }
   .layers button { all: unset; box-sizing: border-box; cursor: pointer; position: relative; flex: 1; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-content: center; padding: clamp(18px, 2.2vh, 26px) clamp(20px, 2vw, 32px) clamp(18px, 2.2vh, 26px) 0; opacity: .55; transition: opacity .5s; }
-  .layers button + button { border-top: 1px solid rgba(255, 255, 255, .08); }
+  .layers button + button { border-top: 1px solid rgba(255, 255, 255, .15); }
   .layers button:hover { opacity: .75; }
   .layers button.on { opacity: 1; }
-  .layers button b { grid-row: 1 / 3; align-self: start; margin-top: .42em; min-width: 1.6em; font-size: 14px; font-weight: 500; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: #7d86a8; }
+  .layers button b { grid-row: 1 / 3; align-self: start; margin-top: .42em; min-width: 1.6em; font-size: 14px; font-weight: 500; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: #aeb6d4; }
   .layers button h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; line-height: 1.3; color: #f5f6fb; }
-  .layers button p { margin-top: 6px; max-width: 26em; font-size: clamp(15px, 1.1vw, 16.5px); line-height: 1.7; color: #8690b2; }
+  .layers button p { margin-top: 6px; max-width: 26em; font-size: clamp(15px, 1.1vw, 16.5px); line-height: 1.7; color: #b6bedb; }
   .layers button::after { content: ""; position: absolute; left: 0; right: clamp(20px, 2vw, 32px); top: -1px; height: 1px; background: #f5f6fb; transform: scaleX(0); transform-origin: left; }
   .layers button.on::after { animation: lfill 2.8s linear forwards; }
   .layers.man button.on::after { animation: none; transform: scaleX(1); transition: transform .5s; }
@@ -216,52 +219,52 @@
   .plates { --gap: 70px; position: relative; overflow: hidden; min-height: clamp(420px, 36vw, 540px); background: radial-gradient(55% 50% at 50% 58%, rgba(90, 120, 255, .12), transparent 72%); perspective: 1600px; }
   .plates:hover { --gap: 88px; }
   .plates .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(58deg + var(--ty, 0) * 10deg)) rotateZ(calc(-45deg + var(--tx, 0) * 26deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .plate { position: absolute; left: 42%; top: 50%; width: 46%; aspect-ratio: 1; margin: -23% 0 0 -23%; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .13); background: radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1.4px) 0 0 / 16px 16px, rgba(255, 255, 255, .03); transform: translateZ(calc(var(--i) * var(--gap) - var(--gap) * 1.5)); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+  .plate { position: absolute; left: 42%; top: 50%; width: 46%; aspect-ratio: 1; margin: -23% 0 0 -23%; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .15); background: radial-gradient(rgba(255, 255, 255, .15) 1px, transparent 1.4px) 0 0 / 16px 16px, rgba(255, 255, 255, .03); transform: translateZ(calc(var(--i) * var(--gap) - var(--gap) * 1.5)); transition: all .8s cubic-bezier(.2,.8,.2,1); }
   .plate.on { border-color: rgba(255, 255, 255, .75); background: radial-gradient(rgba(255, 255, 255, .3) 1px, transparent 1.4px) 0 0 / 16px 16px, linear-gradient(135deg, rgba(222, 230, 255, .3), rgba(140, 164, 255, .16)); box-shadow: 0 0 60px rgba(110, 150, 255, .2); }
-  .ptag { position: absolute; left: 77%; top: calc(50% + (1.5 - var(--i)) * var(--gap) * .86); transform: translateY(-50%); padding-left: 30px; font-size: 13px; letter-spacing: .04em; white-space: nowrap; color: #5d6585; transition: color .5s, top .8s cubic-bezier(.2,.8,.2,1); }
+  .ptag { position: absolute; left: 77%; top: calc(50% + (1.5 - var(--i)) * var(--gap) * .86); transform: translateY(-50%); padding-left: 30px; font-size: 13px; letter-spacing: .04em; white-space: nowrap; color: #959dbc; transition: color .5s, top .8s cubic-bezier(.2,.8,.2,1); }
   .ptag::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 1px; background: currentColor; opacity: .6; }
   .ptag.on { color: #f5f6fb; }
 
   /* ── 交付标准：四句话，随滚动从灰变白 ── */
   /* 四张竖卡片：上面关键词和一句标准，中间一幅点阵画面，下面一行说明 */
   .lit { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.2vw, 20px); }
-  .lit li { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(400px, 52vh, 480px); padding: clamp(24px, 2.1vw, 34px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0a0c16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+  .lit li { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(400px, 52vh, 480px); padding: clamp(24px, 2.1vw, 34px); border-radius: 28px; background: linear-gradient(180deg, #272d54, #0a0c16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
   .lit:hover li:not(:hover) { opacity: .6; }
   .lit li:hover { transform: translateY(-6px); }
   .lit canvas { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; opacity: .9; transition: transform 1.2s cubic-bezier(.2,.8,.2,1), opacity .6s; }
   .lit li:hover canvas { transform: scale(1.05); opacity: 1; }
-  .lit li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #111426 0%, rgba(17, 20, 38, 0) 34%, rgba(10, 12, 22, 0) 62%, #0a0c16 96%); pointer-events: none; }
+  .lit li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #272d54 0%, rgba(17, 20, 38, 0) 34%, rgba(10, 12, 22, 0) 62%, #0a0c16 96%); pointer-events: none; }
   .lit .k { display: none; }
   .lit .c { display: contents; }
   .lit .c b, .lit .s, .lit .c span { position: relative; z-index: 1; }
-  .lit .c b { order: -1; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: #8690b2; }
+  .lit .c b { order: -1; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: #b6bedb; }
   .lit .s { margin-top: 14px; font-size: clamp(21px, 1.85vw, 27px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #f5f6fb; }
   .lit .c span { margin-top: auto; font-size: clamp(14px, 1.05vw, 15.5px); line-height: 1.7; color: #9aa3c2; }
-  .note { margin-top: 28px; text-align: center; font-size: 14px; color: #5d6585; }
+  .note { margin-top: 28px; text-align: center; font-size: 14px; color: #959dbc; }
 
   /* ── 预约咨询：一块大面板，左边选，右边生成一句需求 ── */
   /* 预约咨询：一段对话。顾问问，访客点选或填写，最后以访客的口吻发出一句需求 */
-  .talk { padding: clamp(24px, 2.8vw, 44px); border-radius: 28px; background: linear-gradient(180deg, #111426, #0c0e19); display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(20px, 2.8vw, 44px); }
+  .talk { padding: clamp(24px, 2.8vw, 44px); border-radius: 28px; background: linear-gradient(180deg, #272d54, #1e2342); display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(20px, 2.8vw, 44px); }
   .tl { display: grid; gap: clamp(20px, 2.8vh, 28px); align-content: start; }
-  .tr { display: flex; flex-direction: column; border-radius: 22px; background: #14172a; padding: clamp(22px, 2.2vw, 32px); }
+  .tr { display: flex; flex-direction: column; border-radius: 22px; background: #2c3259; padding: clamp(22px, 2.2vw, 32px); }
   .tr #out { flex: 1; }
   .turn { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
   .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 600; color: #f5f6fb; background: radial-gradient(circle at 30% 25%, #3a4a9a, #1a2150); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
   .turn + .turn .av { visibility: hidden; }
-  .talk small { display: block; margin-bottom: 8px; font-size: 13px; color: #7d86a8; }
-  .bub { display: inline-block; max-width: 100%; padding: 13px 18px; border-radius: 6px 20px 20px 20px; background: #1a1e36; font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.6; color: #f5f6fb; }
+  .talk small { display: block; margin-bottom: 8px; font-size: 13px; color: #aeb6d4; }
+  .bub { display: inline-block; max-width: 100%; padding: 13px 18px; border-radius: 6px 20px 20px 20px; background: #333a68; font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.6; color: #f5f6fb; }
   .turn .chips, .turn .flds { margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 19px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: clamp(15px, 1.1vw, 16px); color: #c9cfea; transition: background .3s, color .3s, box-shadow .3s; }
-  .chip:hover { background: rgba(255, 255, 255, .12); }
+  .chip { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 19px; border-radius: 999px; background: rgba(255, 255, 255, .13); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); font-size: clamp(15px, 1.1vw, 16px); color: #c9cfea; transition: background .3s, color .3s, box-shadow .3s; }
+  .chip:hover { background: rgba(255, 255, 255, .14); }
   .chip[aria-pressed="true"] { background: #f5f6fb; color: #0d0f1b; box-shadow: none; }
   .flds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .flds label { display: grid; gap: 8px; }
   .flds .wide { grid-column: 1 / -1; }
-  .flds span { font-size: 13px; color: #7d86a8; }
-  .flds input { all: unset; box-sizing: border-box; width: 100%; padding: 13px 16px; border-radius: 14px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: 15px; color: #f5f6fb; transition: box-shadow .3s, background .3s; }
-  .flds input::placeholder { color: #5d6585; }
-  .flds input:focus { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1.5px rgba(170, 190, 255, .75); }
+  .flds span { font-size: 13px; color: #aeb6d4; }
+  .flds input { all: unset; box-sizing: border-box; width: 100%; padding: 13px 16px; border-radius: 14px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); font-size: 15px; color: #f5f6fb; transition: box-shadow .3s, background .3s; }
+  .flds input::placeholder { color: #959dbc; }
+  .flds input:focus { background: rgba(255, 255, 255, .15); box-shadow: inset 0 0 0 1.5px rgba(170, 190, 255, .75); }
   .flds input.bad { box-shadow: inset 0 0 0 1.5px rgba(255, 130, 130, .8); }
   #out [hidden] { display: none; }
   .me { display: flex; flex-direction: column; align-items: flex-end; }
@@ -270,37 +273,37 @@
   .sendrow { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px; margin-top: 18px; }
   .talk .btn { cursor: pointer; border: 0; font-family: inherit; padding: 12px 26px; font-size: 15px; }
   .talk .hint { min-height: 1.5em; margin-top: 8px; font-size: 13.5px; color: #ff9b9b; }
-  .talk .fine { font-size: 13.5px; color: #7d86a8; }
-  .done .bub { background: #20254a; }
+  .talk .fine { font-size: 13.5px; color: #aeb6d4; }
+  .done .bub { background: #3a4483; }
   .done .av { visibility: visible !important; }
-  .done .say { margin-top: 14px; font-size: 15px; line-height: 1.7; color: #8690b2; }
+  .done .say { margin-top: 14px; font-size: 15px; line-height: 1.7; color: #b6bedb; }
   .done .demo { display: inline-block; margin-top: 14px; padding: 9px 14px; border-radius: 12px; background: rgba(255, 190, 110, .1); font-size: 13px; color: #ffcf96; }
-  .done .ghostb { display: block; margin-top: 20px; background: rgba(255, 255, 255, .1); color: #f5f6fb; font-weight: 500; }
-  .qr { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); }
-  .qr i { flex: none; width: 76px; height: 76px; border-radius: 14px; display: grid; place-items: center; text-align: center; font-style: normal; font-size: 12px; line-height: 1.5; color: #5d6585; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-  .qr p { font-size: 13.5px; line-height: 1.7; color: #8690b2; }
+  .done .ghostb { display: block; margin-top: 20px; background: rgba(255, 255, 255, .14); color: #f5f6fb; font-weight: 500; }
+  .qr { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .15); }
+  .qr i { flex: none; width: 76px; height: 76px; border-radius: 14px; display: grid; place-items: center; text-align: center; font-style: normal; font-size: 12px; line-height: 1.5; color: #959dbc; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+  .qr p { font-size: 13.5px; line-height: 1.7; color: #b6bedb; }
   .qr b { display: block; font-size: 15px; font-weight: 600; color: #e4e8fa; }
 
-  .fnav { position: fixed; z-index: 50; top: 14px; left: 50%; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(22, 24, 32, .72); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 40px rgba(0, 0, 0, .45); transform: translate(-50%, -80px); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+  .fnav { position: fixed; z-index: 50; top: 14px; left: 50%; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(22, 24, 32, .72); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 10px 40px rgba(0, 0, 0, .45); transform: translate(-50%, -80px); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s; }
   .fnav.show { transform: translate(-50%, 0); opacity: 1; }
   .fnav a { padding: 8px 16px; border-radius: 999px; font-size: 14px; color: #c9cfea; white-space: nowrap; transition: background .3s, color .3s; }
-  .fnav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .fnav a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
   .fnav .fb { font-weight: 600; color: #fff; letter-spacing: .04em; }
   .fnav .fc { margin-left: 6px; background: #f5f6fb; color: #0d0f1b; font-weight: 600; }
   .fnav .fc:hover { background: #fff; color: #0d0f1b; }
 
-  footer { overflow-x: clip; margin-top: clamp(40px, 8vh, 90px); font-size: 13px; color: #8d95b6; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, .08); }
+  footer { overflow-x: clip; margin-top: clamp(40px, 8vh, 90px); font-size: 13px; color: #b6bedb; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 26px; padding-bottom: 30px; border-top: 1px solid rgba(255, 255, 255, .15); }
   /* 页脚大字：暗色字标，一个跟随指针的圆形光斑把它照亮 */
-  .bigword { --px: 190px; --py: 100px; --r: clamp(90px, 11vw, 168px); position: relative; margin: 0 clamp(20px, 2.8vw, 40px); padding: clamp(28px, 5vh, 56px) 0 clamp(20px, 3.4vh, 40px); border-top: 1px solid rgba(255, 255, 255, .08); cursor: default; user-select: none; }
+  .bigword { --px: 190px; --py: 100px; --r: clamp(90px, 11vw, 168px); position: relative; margin: 0 clamp(20px, 2.8vw, 40px); padding: clamp(28px, 5vh, 56px) 0 clamp(20px, 3.4vh, 40px); border-top: 1px solid rgba(255, 255, 255, .15); cursor: default; user-select: none; }
   .bigword .bwi { position: relative; }
   .bigword svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .bigword text { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 236px; fill: #12141d; }
+  .bigword text { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 236px; fill: #242942; }
   /* 镜片：圈内换一层更亮的底色，字母放大并变亮 */
   .bigword .lit2 { position: absolute; left: 0; right: 0; top: calc(var(--r) * -1); bottom: calc(var(--r) * -1); clip-path: circle(var(--r) at var(--px) calc(var(--py) + var(--r))); background: radial-gradient(circle var(--r) at var(--px) calc(var(--py) + var(--r)), #26306a 0%, #171d44 55%, #0e1230 100%); }
   .bigword .lit2 svg { position: absolute; left: 0; top: var(--r); transform-origin: var(--px) var(--py); transform: scale(1.38); }
   .bigword .lit2 text { fill: #eef2ff; }
-  .bigword .ring { position: absolute; left: var(--px); top: var(--py); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(190, 205, 255, .7), inset 0 0 40px rgba(150, 175, 255, .25), inset 18px 22px 40px rgba(255, 255, 255, .06), 0 0 70px rgba(110, 150, 255, .28), 0 18px 50px rgba(0, 0, 0, .5); pointer-events: none; }
+  .bigword .ring { position: absolute; left: var(--px); top: var(--py); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(190, 205, 255, .7), inset 0 0 40px rgba(150, 175, 255, .25), inset 18px 22px 40px rgba(255, 255, 255, .13), 0 0 70px rgba(110, 150, 255, .28), 0 18px 50px rgba(0, 0, 0, .5); pointer-events: none; }
   .bigword .lit2, .bigword .lit2 svg, .bigword .ring { transition: clip-path .5s cubic-bezier(.2,.8,.2,1), background .5s, transform-origin .5s cubic-bezier(.2,.8,.2,1), left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1); }
   .bigword.live .lit2, .bigword.live .lit2 svg, .bigword.live .ring { transition: none; }
 
@@ -470,9 +473,9 @@
 
 <section class="sec" id="partners">
   <div class="wrap">
-    <div class="shead rv"><h2>和伙伴一起，交付更完整的方案</h2><p>以下为示例数据，仅用于看版式，上线前替换为真实客户与伙伴。<a class="alink" href="#contact">成为合作伙伴</a></p></div>
+    <div class="shead rv"><h2>和伙伴一起，交付更完整的方案</h2><p>按行业与场景交付的落地方案。<a class="alink" href="#contact">成为合作伙伴</a></p></div>
   </div>
-  <div class="marq" aria-label="示例案例"><div><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">星</span><figcaption><em>星</em><b>星河制造</b><span>装备制造 · 流程预审 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">云</span><figcaption><em>云</em><b>云杉资本</b><span>金融 · 研报解读 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">北</span><figcaption><em>北</em><b>北辰物流</b><span>供应链 · 订单跟进 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">青</span><figcaption><em>青</em><b>青屿电商</b><span>电商 · 投放素材 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">远</span><figcaption><em>远</em><b>远帆出海</b><span>跨境出海 · 多语言客服 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">映</span><figcaption><em>映</em><b>映画工坊</b><span>AIGC · 内容生产 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">星</span><figcaption><em>星</em><b>星河制造</b><span>装备制造 · 流程预审 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">云</span><figcaption><em>云</em><b>云杉资本</b><span>金融 · 研报解读 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">北</span><figcaption><em>北</em><b>北辰物流</b><span>供应链 · 订单跟进 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">青</span><figcaption><em>青</em><b>青屿电商</b><span>电商 · 投放素材 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">远</span><figcaption><em>远</em><b>远帆出海</b><span>跨境出海 · 多语言客服 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">映</span><figcaption><em>映</em><b>映画工坊</b><span>AIGC · 内容生产 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">星</span><figcaption><em>星</em><b>星河制造</b><span>装备制造 · 流程预审 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">云</span><figcaption><em>云</em><b>云杉资本</b><span>金融 · 研报解读 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">北</span><figcaption><em>北</em><b>北辰物流</b><span>供应链 · 订单跟进 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">青</span><figcaption><em>青</em><b>青屿电商</b><span>电商 · 投放素材 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">远</span><figcaption><em>远</em><b>远帆出海</b><span>跨境出海 · 多语言客服 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">映</span><figcaption><em>映</em><b>映画工坊</b><span>AIGC · 内容生产 Agent</span></figcaption></figure></div><div class="rev"><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">禾</span><figcaption><em>禾</em><b>禾木医药</b><span>医药流通 · 知识问答 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">铭</span><figcaption><em>铭</em><b>铭远建工</b><span>工程建设 · 合同审阅 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">朗</span><figcaption><em>朗</em><b>朗润零售</b><span>连锁零售 · 补货建议 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">启</span><figcaption><em>启</em><b>启明教育</b><span>教育 · 课程助教 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">泰</span><figcaption><em>泰</em><b>泰和能源</b><span>能源 · 经营分析 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">瀚</span><figcaption><em>瀚</em><b>瀚海科技</b><span>软件 · 研发助手 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">禾</span><figcaption><em>禾</em><b>禾木医药</b><span>医药流通 · 知识问答 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">铭</span><figcaption><em>铭</em><b>铭远建工</b><span>工程建设 · 合同审阅 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">朗</span><figcaption><em>朗</em><b>朗润零售</b><span>连锁零售 · 补货建议 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">启</span><figcaption><em>启</em><b>启明教育</b><span>教育 · 课程助教 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">泰</span><figcaption><em>泰</em><b>泰和能源</b><span>能源 · 经营分析 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">瀚</span><figcaption><em>瀚</em><b>瀚海科技</b><span>软件 · 研发助手 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">禾</span><figcaption><em>禾</em><b>禾木医药</b><span>医药流通 · 知识问答 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">铭</span><figcaption><em>铭</em><b>铭远建工</b><span>工程建设 · 合同审阅 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">朗</span><figcaption><em>朗</em><b>朗润零售</b><span>连锁零售 · 补货建议 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">启</span><figcaption><em>启</em><b>启明教育</b><span>教育 · 课程助教 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">泰</span><figcaption><em>泰</em><b>泰和能源</b><span>能源 · 经营分析 Agent</span></figcaption></figure><figure class="pcard"><i class="tag">示例</i><span class="mk" aria-hidden="true">瀚</span><figcaption><em>瀚</em><b>瀚海科技</b><span>软件 · 研发助手 Agent</span></figcaption></figure></div></div>
+  <div class="marq" aria-label="行业落地方案"><div><figure class="pcard"><em>装备制造</em><figcaption><b>合同智能预审</b></figcaption></figure><figure class="pcard"><em>金融</em><figcaption><b>研报要点提取</b></figcaption></figure><figure class="pcard"><em>供应链</em><figcaption><b>订单延误预警</b></figcaption></figure><figure class="pcard"><em>电商</em><figcaption><b>广告素材批量生成</b></figcaption></figure><figure class="pcard"><em>跨境出海</em><figcaption><b>多语言客服</b></figcaption></figure><figure class="pcard"><em>品牌内容</em><figcaption><b>内容生产流水线</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>装备制造</em><figcaption><b>合同智能预审</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>金融</em><figcaption><b>研报要点提取</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>供应链</em><figcaption><b>订单延误预警</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>电商</em><figcaption><b>广告素材批量生成</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>跨境出海</em><figcaption><b>多语言客服</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>品牌内容</em><figcaption><b>内容生产流水线</b></figcaption></figure></div><div class="rev"><figure class="pcard"><em>医药流通</em><figcaption><b>企业知识问答</b></figcaption></figure><figure class="pcard"><em>工程建设</em><figcaption><b>合同风险审阅</b></figcaption></figure><figure class="pcard"><em>连锁零售</em><figcaption><b>智能补货</b></figcaption></figure><figure class="pcard"><em>教育</em><figcaption><b>课程助教</b></figcaption></figure><figure class="pcard"><em>能源</em><figcaption><b>经营分析周报</b></figcaption></figure><figure class="pcard"><em>软件</em><figcaption><b>研发提效</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>医药流通</em><figcaption><b>企业知识问答</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>工程建设</em><figcaption><b>合同风险审阅</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>连锁零售</em><figcaption><b>智能补货</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>教育</em><figcaption><b>课程助教</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>能源</em><figcaption><b>经营分析周报</b></figcaption></figure><figure class="pcard" aria-hidden="true"><em>软件</em><figcaption><b>研发提效</b></figcaption></figure></div></div>
 </section>
 
 <section class="sec" id="contact">
@@ -532,10 +535,10 @@
 
   /* 行业方案：滚动推进六个行业；左边的卡片转轮、右边的进度条也可以点 */
   (function () {
-    var D = [{"slug": "enterprise", "t": "AI 企业落地", "d": "从一次流程诊断开始，把 AI 接进日常业务。", "c": [["知识问答 Agent", "企业制度、产品与项目文档", "检索内部资料，给出带出处的回答", "员工自助查询，减少重复答疑"], ["流程预审 Agent", "合同、报销、采购等申请单", "按规则预审，标注风险点，补全信息", "审批人只处理需要判断的部分"], ["经营分析 Agent", "业务系统中的经营数据", "按固定口径生成周报并提示异常", "管理层按时拿到一致的数据视图"]]}, {"slug": "aigc", "t": "AIGC", "d": "把内容生产从手工作坊变成可复用的流水线。", "c": [["脚本与分镜 Agent", "选题与参考素材", "生成脚本，拆分镜头，给出提示词", "可直接进入制作的分镜表"], ["批量素材 Agent", "品牌规范与产品信息", "按规范批量生成图文与视频素材", "多尺寸、多版本的成套素材"], ["内容审核 Agent", "待发布的内容", "检查品牌规范、敏感内容与事实性问题", "带修改建议的审核结论"]]}, {"slug": "finance", "t": "金融", "d": "在合规与数据安全的前提下，让 Agent 进入业务一线。", "c": [["研报解读 Agent", "研报、公告与财报", "提取要点，对比历史口径，标注出处", "结构化摘要与对比表"], ["材料预审 Agent", "申请材料与相关报告", "核对完整性，交叉校验，提示风险点", "供审批人复核的预审意见"], ["合规问答 Agent", "监管文件与内部制度", "按条款检索并回答，附上原文", "可追溯的合规答复"]]}, {"slug": "supply-chain", "t": "供应链 / 供应商", "d": "让采购、库存与供应商协同，少靠表格和电话。", "c": [["供应商评估 Agent", "资质、历史履约与外部公开信息", "汇总评分，识别风险信号", "供应商画像与准入建议"], ["补货建议 Agent", "销售、库存与在途数据", "预测需求，计算补货量", "可直接审核的补货建议单"], ["订单跟进 Agent", "采购订单与物流状态", "跟踪节点，发现延误，发起催办", "异常清单与处理记录"]]}, {"slug": "ecommerce-ads", "t": "电商广告", "d": "素材、投放与复盘连成一条线，围绕转化持续迭代。", "c": [["广告素材 Agent", "商品信息与历史高表现素材", "批量生成标题、图片与短视频脚本", "可直接测试的素材组"], ["投放监控 Agent", "各平台的投放数据", "按规则巡检，发现异常消耗与衰退素材", "预警与调整建议"], ["复盘报告 Agent", "投放与成交数据", "统一口径，做归因分析", "每日与每周复盘报告"]]}, {"slug": "global", "t": "出海咨询", "d": "用 Agent 降低多语言、多市场运营的门槛。", "c": [["本地化 Agent", "中文商品与营销内容", "按目标市场的语言与表达习惯改写", "多语言版本的内容"], ["多语言客服 Agent", "海外客户的咨询", "理解问题，检索知识库，起草回复", "经人工确认的多语言答复"], ["市场信息 Agent", "目标市场的平台规则与公开法规", "整理要点，跟踪更新", "市场准入清单与变更提醒"]]}];
+    var D = [{"slug": "enterprise", "t": "AI 企业落地", "d": "从一次流程诊断开始，把 AI 接进日常业务。", "c": [["企业知识问答", "企业制度、产品与项目文档", "检索内部资料，给出带出处的回答", "员工自助查询，减少重复答疑"], ["流程智能预审", "合同、报销、采购等申请单", "按规则预审，标注风险点，补全信息", "审批人只处理需要判断的部分"], ["经营分析周报", "业务系统中的经营数据", "按固定口径生成周报并提示异常", "管理层按时拿到一致的数据视图"]]}, {"slug": "aigc", "t": "AIGC", "d": "把内容生产从手工作坊变成可复用的流水线。", "c": [["脚本与分镜生成", "选题与参考素材", "生成脚本，拆分镜头，给出提示词", "可直接进入制作的分镜表"], ["素材批量生成", "品牌规范与产品信息", "按规范批量生成图文与视频素材", "多尺寸、多版本的成套素材"], ["内容合规审核", "待发布的内容", "检查品牌规范、敏感内容与事实性问题", "带修改建议的审核结论"]]}, {"slug": "finance", "t": "金融", "d": "在合规与数据安全的前提下，让 Agent 进入业务一线。", "c": [["研报要点提取", "研报、公告与财报", "提取要点，对比历史口径，标注出处", "结构化摘要与对比表"], ["授信材料预审", "申请材料与相关报告", "核对完整性，交叉校验，提示风险点", "供审批人复核的预审意见"], ["合规条款问答", "监管文件与内部制度", "按条款检索并回答，附上原文", "可追溯的合规答复"]]}, {"slug": "supply-chain", "t": "供应链 / 供应商", "d": "让采购、库存与供应商协同，少靠表格和电话。", "c": [["供应商评估画像", "资质、历史履约与外部公开信息", "汇总评分，识别风险信号", "供应商画像与准入建议"], ["智能补货建议", "销售、库存与在途数据", "预测需求，计算补货量", "可直接审核的补货建议单"], ["订单延误预警", "采购订单与物流状态", "跟踪节点，发现延误，发起催办", "异常清单与处理记录"]]}, {"slug": "ecommerce-ads", "t": "电商广告", "d": "素材、投放与复盘连成一条线，围绕转化持续迭代。", "c": [["广告素材生成", "商品信息与历史高表现素材", "批量生成标题、图片与短视频脚本", "可直接测试的素材组"], ["投放异常监控", "各平台的投放数据", "按规则巡检，发现异常消耗与衰退素材", "预警与调整建议"], ["投放归因复盘", "投放与成交数据", "统一口径，做归因分析", "每日与每周复盘报告"]]}, {"slug": "global", "t": "出海咨询", "d": "用 Agent 降低多语言、多市场运营的门槛。", "c": [["内容本地化", "中文商品与营销内容", "按目标市场的语言与表达习惯改写", "多语言版本的内容"], ["多语言客服", "海外客户的咨询", "理解问题，检索知识库，起草回复", "经人工确认的多语言答复"], ["市场准入跟踪", "目标市场的平台规则与公开法规", "整理要点，跟踪更新", "市场准入清单与变更提醒"]]}];
     var n = D.length, track = $('strack'), wheel = $('wheel'), stage = $('stage'), copy = $('scopy'), cur = -1;
     function rows(x) { return x.c.map(function (c, k) { return '<div class="srow" style="--k:' + k + '"><div class="snode"><small>输入</small>' + c[1] + '</div><i class="sline" style="--d:' + (k * .5) + 's"></i><div class="snode ag"><b>' + c[0] + '</b>' + c[2] + '</div><i class="sline" style="--d:' + (k * .5 + 1.3) + 's"></i><div class="snode out"><small>输出</small>' + c[3] + '</div></div>'; }).join(''); }
-    function body(x) { return '<h3 style="--k:0">' + x.t + '</h3><p class="d" style="--k:1">' + x.d + '</p><ul style="--k:2">' + x.c.map(function (c) { return '<li>' + c[0] + '</li>'; }).join('') + '</ul><a class="alink" style="--k:3" href="scenarios/' + x.slug + '.html">查看完整方案</a>'; }
+    function body(x) { return '<h3 style="--k:0">' + x.t + '</h3><p class="d" style="--k:1">' + x.d + '</p><ul style="--k:2">' + x.c.map(function (c) { return '<li><b>' + c[0] + '</b><span>' + c[2] + '。' + c[3] + '。</span></li>'; }).join('') + '</ul><a class="alink" style="--k:3" href="scenarios/' + x.slug + '.html">查看完整方案</a>'; }
     wheel.innerHTML = D.map(function (x, i) { return '<button class="wcard"><small>0' + (i + 1) + '</small><span>' + x.t + '</span></button>'; }).join('');
     copy.innerHTML = '<p class="cnt"><b id="scnt">01</b> / 0' + n + '</p><div id="sbody"></div>';
     $('stabs').innerHTML = D.map(function (x) { return '<button role="tab">' + x.t + '</button>'; }).join('');
