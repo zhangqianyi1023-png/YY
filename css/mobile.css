@@ -1,15 +1,30 @@
-/* Keep the original SVG colors on disk. Lighten only the wordmark on dark headers. */
-.brand { position: relative; display: block; width: clamp(112px, 15vw, 152px); }
-.brand img { display: block; width: 100%; height: auto; }
-.brand::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 0 34%);
-  background: #f5f6fb;
-  -webkit-mask: url("../assets/HT_Logo_HengtongAI.svg") center / contain no-repeat;
-  mask: url("../assets/HT_Logo_HengtongAI.svg") center / contain no-repeat;
-  pointer-events: none;
+/* Use the header text color without altering either original SVG. */
+.brand {
+  --logo-gap: 6px;
+  position: relative;
+  display: block;
+  width: clamp(96px, 12vw, 126px);
+  margin-right: var(--logo-gap);
+  color: #f1f3ff;
+}
+.brand img { display: block; width: 100%; height: auto; filter: brightness(0) invert(1); }
+.fb img { filter: brightness(0) invert(1); }
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .brand img, .fb img { opacity: 0; }
+  .brand::before, .brand::after, .fnav .fb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    -webkit-mask: var(--mark) center / contain no-repeat;
+    mask: var(--mark) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .brand { --mark: url("../assets/HT_Logo_HengtongAI.svg"); }
+  .brand::before { clip-path: inset(0 66% 0 0); }
+  .brand::after { clip-path: inset(0 0 0 34%); transform: translateX(var(--logo-gap)); }
+  .fnav .fb { position: relative; color: #f1f3ff; --mark: url("../assets/HT_Logo_Icon.svg"); }
+  .fnav .fb::before { inset: 4px 10px; }
 }
 
 /* Shared by the homepage and generated scenario pages. */

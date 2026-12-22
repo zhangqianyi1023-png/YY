@@ -323,14 +323,14 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="{lead}">
 <meta name="theme-color" content="#0f111f">
 <style>{css}</style>
-<link rel="stylesheet" href="../css/mobile.css?v=ht-logo">
+<link rel="stylesheet" href="../css/mobile.css?v=ht-logo2">
 </head>
 <body>
 
 <div class="dtop">
   <img src="../assets/scenes/{slug}.jpg" alt="">
   <header class="top wrap">
-    <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><img src="../assets/HT_Logo_HengtongAI.svg" width="139" height="45" alt="蘅桐AI"></a>
+    <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><img src="../assets/HT_Logo_HengtongAI.svg" width="124" height="40" alt="蘅桐AI"></a>
     <nav aria-label="主导航">
       <a href="../index.html#process">服务流程</a>
       <a class="on" href="../index.html#industries">行业方案</a>
