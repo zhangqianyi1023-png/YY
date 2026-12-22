@@ -1,3 +1,17 @@
+/* Keep the original SVG colors on disk. Lighten only the wordmark on dark headers. */
+.brand { position: relative; display: block; width: clamp(112px, 15vw, 152px); }
+.brand img { display: block; width: 100%; height: auto; }
+.brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 34%);
+  background: #f5f6fb;
+  -webkit-mask: url("../assets/HT_Logo_HengtongAI.svg") center / contain no-repeat;
+  mask: url("../assets/HT_Logo_HengtongAI.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
 /* Shared by the homepage and generated scenario pages. */
 @media (max-width: 900px) {
   .wrap, .pad { padding-inline: clamp(16px, 4.5vw, 36px); }
@@ -7,7 +21,6 @@
   .shead p { margin-top: 8px; }
   .nb { white-space: normal; text-wrap: balance; }
   .top { padding-block: 16px; }
-  .brand b { font-size: 18px; }
   .hero h1 { margin: 20px 0; font-size: clamp(30px, 9vw, 52px); }
   .hero .lead, .dhero .lead { font-size: 15px; line-height: 1.8; letter-spacing: .02em; }
   .cta { gap: 10px; margin-top: 24px; }

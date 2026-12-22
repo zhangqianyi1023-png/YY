@@ -22,6 +22,8 @@ Windows PowerShell 也可运行 `./start.ps1`。打开 [本地首页](http://127
 | 手机端公共样式及页尾公众号布局 | [css/mobile.css](css/mobile.css) |
 | 行业详情页数据、模板与生成逻辑 | [build.py](build.py) |
 | 行业配图 | [assets/scenes/](assets/scenes/) |
+| 页头标志 | [assets/HT_Logo_HengtongAI.svg](assets/HT_Logo_HengtongAI.svg) |
+| 浏览器标签和悬浮导航图标 | [assets/HT_Logo_Icon.svg](assets/HT_Logo_Icon.svg) |
 | 公众号二维码 | [assets/wechat.jpg](assets/wechat.jpg) |
 | 预约接口、数据存储和邮件转发 | [server.py](server.py) |
 | 接口测试 | [test_server.py](test_server.py) |

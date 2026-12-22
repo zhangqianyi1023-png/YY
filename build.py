@@ -188,8 +188,6 @@ CSS = """
   .rv.in { opacity: 1; transform: none; }
 
   .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
-  .brand b { display: block; font-size: 21px; letter-spacing: .06em; }
-  .brand i { display: block; font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: .36em; margin-top: 5px; }
   .top nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
   .top nav a { padding: 8px 18px; border-radius: 999px; font-size: 14px; color: #cbd0e3; transition: background .3s, color .3s; }
   .top nav a:hover, .top nav a.on { background: rgba(255, 255, 255, .14); color: #fff; }
@@ -319,19 +317,20 @@ PAGE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="../assets/HT_Logo_Icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜蘅桐智算 HENGTONG AI</title>
 <meta name="description" content="{lead}">
 <meta name="theme-color" content="#0f111f">
 <style>{css}</style>
-<link rel="stylesheet" href="../css/mobile.css">
+<link rel="stylesheet" href="../css/mobile.css?v=ht-logo">
 </head>
 <body>
 
 <div class="dtop">
   <img src="../assets/scenes/{slug}.jpg" alt="">
   <header class="top wrap">
-    <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><b>蘅桐智算</b><i>HENGTONG AI</i></a>
+    <a class="brand" href="../index.html" aria-label="蘅桐智算 首页"><img src="../assets/HT_Logo_HengtongAI.svg" width="139" height="45" alt="蘅桐AI"></a>
     <nav aria-label="主导航">
       <a href="../index.html#process">服务流程</a>
       <a class="on" href="../index.html#industries">行业方案</a>
