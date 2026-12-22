@@ -281,16 +281,29 @@
   .sendrow { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px; margin-top: 18px; }
   .talk .btn { cursor: pointer; border: 0; font-family: inherit; padding: 12px 26px; font-size: 15px; }
   .talk .hint { min-height: 1.5em; margin-top: 8px; font-size: 13.5px; color: #ff9b9b; }
-  .talk .fine { font-size: 13.5px; color: #afb5cc; }
+  .work-qr { display: flex; gap: 14px; align-items: center; border-top: 1px solid #ffffff24; margin-top: 16px; padding-top: 16px; color: #b8bed3; font-size: 13px; line-height: 1.6; }
+  .work-qr span { flex: none; display: grid; place-items: center; width: 74px; height: 74px; background: #ffffff08; border: 1px dashed #ffffff4d; border-radius: 12px; text-align: center; font-size: 12px; }
+  .work-qr b { display: block; color: #f5f6fb; font-size: 15px; font-weight: 500; }
+  html:has(#consult[open]) { overflow: hidden; }
+  #consult { margin: auto; padding: 0; width: min(1120px, 95vw); max-width: none; max-height: 92vh; max-height: 92dvh; background: #202338; color: #f5f6fb; border: 1px solid #ffffff26; border-radius: 22px; overscroll-behavior: contain; }
+  #consult::backdrop { background: rgba(4,6,16,.76); backdrop-filter: blur(6px); }
+  #consult header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; background: #202338; padding: 8px 14px 8px 22px; border-bottom: 1px solid #ffffff14; }
+  #consult h2 { font-size: 20px; margin: 0; }
+  #consult button.close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ffffff0d; color: inherit; font-size: 25px; cursor: pointer; }
+  #consult button.close:hover { background: #ffffff20; }
+  #consult .talk { border-radius: 0; box-shadow: none; opacity: 1; transform: none; transition: none; }
+  #consult .tl, #consult .tr, #consult .flds label { min-width: 0; }
+  #consult input { scroll-margin-top: 80px; }
+  @media (min-width: 901px) {
+    #consult .talk { padding: 22px; gap: 20px; }
+    #consult .tl { gap: 16px; }
+    #consult .chip { padding: 9px 13px; }
+    #consult .turn .chips, #consult .turn .flds { margin-top: 10px; }
+  }
   .done .bub { background: #3a4483; }
   .done .av { visibility: visible !important; }
   .done .say { margin-top: 14px; font-size: 15px; line-height: 1.7; color: #b8bed3; }
-  .done .demo { display: inline-block; margin-top: 14px; padding: 9px 14px; border-radius: 12px; background: rgba(255, 190, 110, .1); font-size: 13px; color: #ffcf96; }
   .done .ghostb { display: block; margin-top: 20px; background: rgba(255, 255, 255, .14); color: #f5f6fb; font-weight: 500; }
-  .qr { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .15); }
-  .qr i { flex: none; width: 76px; height: 76px; border-radius: 14px; display: grid; place-items: center; text-align: center; font-style: normal; font-size: 12px; line-height: 1.5; color: #979db4; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
-  .qr p { font-size: 13.5px; line-height: 1.7; color: #b8bed3; }
-  .qr b { display: block; font-size: 15px; font-weight: 600; color: #e4e8fa; }
 
   .fnav { position: fixed; z-index: 50; top: 14px; left: 50%; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(22, 24, 32, .72); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 10px 40px rgba(0, 0, 0, .45); transform: translate(-50%, -80px); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s; }
   .fnav.show { transform: translate(-50%, 0); opacity: 1; }
@@ -317,16 +330,69 @@
   .bigword.live .lit2, .bigword.live .lit2 svg, .bigword.live .ring { transition: none; }
 
   @media (max-width: 900px) {
-    .flow { grid-template-columns: 1fr; } .fstep { min-height: 280px; }
-    .strack { display: none; } .smob { display: grid; gap: 56px; padding-top: 72px; padding-bottom: 72px; }
-    .smob .stage { aspect-ratio: auto; margin-top: 22px; } .smob .scopy { padding-left: 0; } .scopy h3 { white-space: normal; } .srow { grid-template-columns: 1fr; gap: 8px; } .sline { display: none; } .scopy p.d { min-height: 0; }
-    .stack, .talk { grid-template-columns: 1fr; } .flds { grid-template-columns: 1fr; }
-    .plates { order: -1; min-height: 300px; --gap: 50px; } .ptag { display: none; } .plate { left: 50%; } .layers { padding-left: 22px; }
-    .lit { grid-template-columns: 1fr; } .lit li { min-height: 300px; }
+    .sec { scroll-margin-top: 40px; }
+    .talk .hint:empty { display: none; }
+    .talk .tr { padding: 12px; border-radius: 14px; }
+    .talk .sendrow { margin-top: 10px; gap: 6px; align-items: stretch; text-align: center; }
+    .talk .mine { width: 100%; font-size: 14px; padding: 9px 12px; overflow-wrap: anywhere; }
+    .talk .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .talk .chip { padding: 6px 2px; min-height: 40px; border-radius: 12px; text-align: center; font-size: 13px; }
+    @media (max-width: 359px) {
+      .talk .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .flow { grid-template-columns: 1fr; gap: 10px; }
+    .fstep { min-height: 0; padding: 14px 16px; border-radius: 18px; }
+    .fstep .no { padding: 3px 9px; font-size: 12px; }
+    .fstep h3 { margin: 8px 0 4px; font-size: clamp(16px, 4.6vw, 19px); }
+    .fstep br, .fstep .outp i { display: none; }
+    .fstep p { max-width: none; margin: 0; font-size: 14px; line-height: 1.55; }
+    .fstep .outp { position: absolute; top: 15px; right: 16px; padding: 0; border: 0; gap: 5px; }
+    .fstep .outp span { font-size: 13px; }
+    .flow:hover .fstep:not(:hover), .fstep:hover { opacity: 1; transform: none; }
+    .strack { display: none; }
+    .smob { display: grid; gap: 16px; padding-block: 32px; }
+    .smob .shead { margin: 0; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .choices button { min-height: 44px; padding: 6px 3px; font: inherit; font-size: 14px; color: #cbd0e3; background: #202339; border: 1px solid #363a55; border-radius: 12px; cursor: pointer; }
+    .choices button[aria-pressed=true] { background: #39467f; border-color: #90a7ff; color: white; }
+    .smob .scopy { background: linear-gradient(#23273e, #1b1e31); border-radius: 18px; padding: 18px 16px 8px; }
+    .scopy h3 { white-space: normal; margin: 0; font-size: 20px; }
+    .scopy p.d { margin-top: 6px; font-size: 14px; line-height: 1.55; }
+    .scopy ul { margin-top: 12px; padding-top: 12px; gap: 10px; }
+    .scopy li span { color: #b8bed3; }
+    .scopy .alink { margin-top: 6px; line-height: 44px; }
+    .stack, .talk { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+    .plates { order: -1; min-height: 168px; --gap: 29px; }
+    .plates .tilt { max-width: 248px; margin: auto; }
+    @media (max-height: 700px) {
+      .plates { min-height: 118px; --gap: 20px; }
+      .plates .tilt { max-width: 170px; }
+    }
+    .ptag { display: none; } .plate { left: 50%; }
+    .layers { padding: 0 16px 6px; }
+    .layers button { padding: 10px 0; column-gap: 8px; opacity: .85; }
+    .layers button h3 { font-size: 17px; }
+    .layers button p { margin-top: 3px; max-width: none; font-size: 14px; line-height: 1.5; }
+    .lit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .lit li { min-height: clamp(184px, 26svh, 236px); padding: 14px 12px; border-radius: 18px; }
+    .lit .s { font-size: clamp(15px, 4.2vw, 19px); margin: 7px 0 32px; }
+    .lit .c span { font-size: 13px; line-height: 1.55; color: #c3c9df; }
+    .talk, .tr { padding: 14px; gap: 16px; }
+    .turn { grid-template-columns: minmax(0, 1fr); }
+    .turn .av { display: none; }
+    .talk .tl { gap: 16px; }
+    .turn .bub { background: none; padding: 0; font-size: 15px; }
+    .turn .chips, .turn .flds { margin-top: 8px; gap: 8px; }
+    .chip { padding: 9px 12px; font-size: 14px; }
+    .flds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flds label { min-width: 0; gap: 4px; }
+    .flds label:nth-child(3) { grid-column: 1 / -1; }
+    .flds input { min-width: 0; font-size: 16px; padding: 10px; }
     .fnav a:not(.fb):not(.fc) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .marq > div, .sline::after { animation: none; } }
 </style>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
@@ -495,7 +561,7 @@
       <div class="turn"><i class="av" aria-hidden="true">蘅</i><div><small>蘅桐顾问</small><p class="bub">你好，先聊聊你的业务。你最关注哪些场景？</p><div class="chips" data-g="scene"><button class="chip" aria-pressed="false">AI 企业落地</button><button class="chip" aria-pressed="false">AIGC</button><button class="chip" aria-pressed="false">金融</button><button class="chip" aria-pressed="false">供应链 / 供应商</button><button class="chip" aria-pressed="false">电商广告</button><button class="chip" aria-pressed="false">出海咨询</button></div></div></div>
       <div class="turn"><i class="av" aria-hidden="true">蘅</i><div><p class="bub">需要我们帮你做哪一步？</p><div class="chips" data-g="need"><button class="chip" aria-pressed="false">业务诊断</button><button class="chip" aria-pressed="false">行业定制方案</button><button class="chip" aria-pressed="false">落地交付</button></div></div></div>
       <div class="turn"><i class="av" aria-hidden="true">蘅</i><div><p class="bub">好的。怎么联系你比较方便？</p>
-        <form class="flds" id="lead" novalidate><label><span>姓名</span><input name="name" autocomplete="name" placeholder="怎么称呼你" required></label><label><span>公司</span><input name="company" autocomplete="organization" placeholder="公司或团队名称"></label><label><span>手机或微信</span><input name="contact" placeholder="方便联系到你的方式" required></label><label class="wide"><span>还想补充的（选填）</span><input name="note" placeholder="例如：现有系统、团队规模、希望解决的问题"></label></form>
+        <form class="flds" id="lead" novalidate><label><span>姓名</span><input maxlength="60" name="name" autocomplete="name" placeholder="怎么称呼你" required></label><label><span>公司</span><input maxlength="120" name="company" autocomplete="organization" placeholder="公司或团队名称"></label><label><span>手机或微信</span><input maxlength="100" name="contact" placeholder="方便联系到你的方式" required></label><label class="wide"><span>还想补充的（选填）</span><input maxlength="1000" name="note" placeholder="例如：现有系统、团队规模、希望解决的问题"></label></form>
       </div></div>
       </div>
       <div class="tr">
@@ -503,18 +569,22 @@
         <div class="ask me">
           <small>你的需求</small>
           <p class="bub mine say" id="say" aria-live="polite">选好场景与服务，这里会替你写好一句需求。</p>
-          <div class="sendrow"><p class="fine">发送后，顾问会在一个工作日内联系你。</p><button class="btn primary" id="send" type="submit" form="lead">发送给顾问</button></div>
+          <div class="sendrow"><button class="btn primary" id="send" type="submit" form="lead">发送给顾问</button></div>
           <p class="hint" id="hint" role="alert"></p>
         </div>
-        <div class="done turn" id="done" hidden><i class="av" aria-hidden="true">蘅</i><div><small>蘅桐顾问</small><p class="bub">收到了。我会在一个工作日内，通过你留下的联系方式和你确认咨询时间。</p><p class="say" id="recap"></p><p class="demo" id="demo">演示状态：接收渠道尚未接入，这条需求没有真正发出。</p><button class="btn ghostb" id="again" type="button">再提交一条</button></div></div>
+        <div class="done turn" id="done" hidden><i class="av" aria-hidden="true">蘅</i><div><small>蘅桐顾问</small><p class="bub">收到了。我会在一个工作日内，通过你留下的联系方式和你确认咨询时间。</p><p class="say" id="recap"></p><button class="btn ghostb" id="again" type="button">再提交一条</button></div></div>
       </div>
-      <div class="qr"><i aria-hidden="true">二维码<br>待提供</i><p><b>想直接聊</b>扫码添加企业微信，和顾问一对一沟通。</p></div>
+      <div class="work-qr"><span>二维码<br>待提供</span><p><b>企业微信</b>添加顾问，一对一沟通</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer><div class="bigword" id="bigword" role="img" aria-label="HENGTONG"><div class="bwi"><svg viewBox="0 0 1360 200" aria-hidden="true"><text x="0" y="186" textLength="1360" lengthAdjust="spacingAndGlyphs">HENGTONG</text></svg><div class="lit2"><svg viewBox="0 0 1360 200" aria-hidden="true"><text x="0" y="186" textLength="1360" lengthAdjust="spacingAndGlyphs">HENGTONG</text></svg></div><i class="ring"></i></div></div><div class="wrap"><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
+<dialog id="consult" aria-labelledby="consult-title">
+  <header><h2 id="consult-title">预约咨询</h2><button class="close" type="button" aria-label="关闭预约咨询" autofocus>×</button></header>
+</dialog>
+
+<footer><div class="bigword" id="bigword" role="img" aria-label="HENGTONG"><div class="bwi"><svg viewBox="0 0 1360 200" aria-hidden="true"><text x="0" y="186" textLength="1360" lengthAdjust="spacingAndGlyphs">HENGTONG</text></svg><div class="lit2"><svg viewBox="0 0 1360 200" aria-hidden="true"><text x="0" y="186" textLength="1360" lengthAdjust="spacingAndGlyphs">HENGTONG</text></svg></div><i class="ring"></i></div></div><div class="wrap"><a class="official" href="assets/wechat.jpg" target="_blank" rel="noopener"><img src="assets/wechat.jpg" width="86" height="86" alt="蘅桐智算微信公众号二维码"><span><strong>关注微信公众号</strong><small>扫码关注</small></span></a><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
 
 <script>
 (function () {
@@ -551,7 +621,20 @@
     wheel.innerHTML = D.map(function (x, i) { return '<button class="wcard"><small>0' + (i + 1) + '</small><span>' + x.t + '</span></button>'; }).join('');
     copy.innerHTML = '<p class="cnt"><b id="scnt">01</b> / 0' + n + '</p><div id="sbody"></div>';
     $('stabs').innerHTML = D.map(function (x) { return '<button role="tab">' + x.t + '</button>'; }).join('');
-    $('smob').innerHTML = '<div class="shead"><h2>六大场景，<span class="nb">各有专属 Agent</span></h2></div>' + D.map(function (x, i) { return '<div><div class="scopy"><p class="cnt"><b>0' + (i + 1) + '</b> / 0' + n + '</p>' + body(x) + '</div><div class="stage">' + rows(x) + '</div></div>'; }).join('');
+    var mobile = $('smob');
+    mobile.innerHTML = '<div class="shead"><h2>六大场景，<span class="nb">各有专属 Agent</span></h2></div>' +
+      '<div class="choices" role="group" aria-label="选择行业">' +
+      D.map(function (x) { return '<button type="button" aria-controls="mobile-scene">' + x.t + '</button>'; }).join('') +
+      '</div><div class="scopy" id="mobile-scene" aria-live="polite"></div>';
+    var choices = $$('#smob button');
+    function selectScene(i) {
+      choices.forEach(function (button, k) { button.setAttribute('aria-pressed', k === i); });
+      $('mobile-scene').innerHTML = body(D[i]);
+    }
+    choices.forEach(function (button, i) {
+      button.addEventListener('click', function () { selectScene(i); });
+    });
+    selectScene(0);
     var cards = $$('#wheel .wcard'), bars = $$('#stabs button'), sbody = $('sbody');
     function show(i) {
       if (i === cur) return; cur = i;
@@ -658,10 +741,33 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
-  /* 预约咨询：选场景与服务、填联系方式、提交、回执。
-     ENDPOINT 留空时处于演示状态：走完流程并显示回执，但明确标注需求没有发出。
-     接入时填入接收地址，提交会以 JSON 发送。 */
-  var ENDPOINT = '';
+  // 弹窗和页内共用同一个表单，保留输入和提交状态。
+  var consult = $('consult'), talk = document.querySelector('#contact .talk');
+  var slot = document.createElement('div');
+  if (typeof consult.showModal === 'function') {
+    $$('a[href="#contact"]:not(.alink)').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        slot.style.height = talk.offsetHeight + 'px';
+        talk.replaceWith(slot);
+        consult.appendChild(talk);
+        consult.showModal();
+        consult.scrollTop = 0;
+      });
+    });
+    consult.querySelector('.close').addEventListener('click', function () { consult.close(); });
+    consult.addEventListener('click', function (event) {
+      if (event.target !== consult) return;
+      var rect = consult.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) consult.close();
+    });
+    consult.addEventListener('close', function () { slot.replaceWith(talk); });
+  }
+
+  var ENDPOINT = '/api/consult';
   var say = $('say'), lead = $('lead'), hint = $('hint'), send = $('send');
   function picks(g) { return $$('[data-g="' + g + '"] .chip[aria-pressed="true"]').map(function (c) { return c.textContent; }); }
   function sentence() {
@@ -672,21 +778,27 @@
   function build() { say.textContent = sentence() || '选好场景与服务，这里会替你写好一句需求。'; }
   $$('.chip').forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); build(); }); });
   $$('#lead input').forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('bad'); hint.textContent = ''; }); });
-  function receipt(sent) {
+  function receipt(pending) {
+    $("done").querySelector(".bub").textContent = pending ? "预约已保存，邮件通知待处理，无需重复提交。" : "预约已提交，顾问将在一个工作日内联系你。";
     var f = lead.elements;
     $('recap').textContent = (sentence() || '想预约一次咨询。') + ' 联系人：' + f.name.value.trim() + (f.company.value.trim() ? '（' + f.company.value.trim() + '）' : '') + '。';
-    $('demo').hidden = sent; $$('#out .ask')[0].hidden = true; $('done').hidden = false;
+    $$('#out .ask')[0].hidden = true; $('done').hidden = false;
   }
   lead.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = lead.elements, bad = [f.name, f.contact].filter(function (i) { return !i.value.trim(); });
     bad.forEach(function (i) { i.classList.add('bad'); });
     if (bad.length) { hint.textContent = '请填写' + bad.map(function (i) { return i.name === 'name' ? '姓名' : '手机或微信'; }).join('和') + '。'; bad[0].focus(); return; }
-    if (!ENDPOINT) { receipt(false); return; }
+    if (send.disabled) return;
+    hint.textContent = '';
     send.disabled = true; send.textContent = '发送中…';
-    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenes: picks('scene'), needs: picks('need'), name: f.name.value.trim(), company: f.company.value.trim(), contact: f.contact.value.trim(), note: f.note.value.trim(), message: sentence() }) })
-      .then(function (r) { if (!r.ok) throw 0; receipt(true); })
-      .catch(function () { hint.textContent = '提交没有成功，请稍后再试，或扫码直接联系我们。'; })
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenes: picks('scene'), needs: picks('need'), name: f.name.value.trim(), company: f.company.value.trim(), contact: f.contact.value.trim(), note: f.note.value.trim() }) })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (result) { if (result.ok !== true) throw 0; receipt(result.pending); })
+      .catch(function (status) {
+        hint.textContent = status === 429 ? '提交过于频繁，请稍后再试。' :
+          status === 400 ? '请检查填写内容和长度。' :
+          '暂时无法确认发送成功，请稍后再试。';
+      })
       .then(function () { send.disabled = false; send.textContent = '发送给顾问'; });
   });
   $('again').addEventListener('click', function () { lead.reset(); $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); build(); $('done').hidden = true; $$('#out .ask')[0].hidden = false; });

@@ -324,6 +324,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="{lead}">
 <meta name="theme-color" content="#0f111f">
 <style>{css}</style>
+<link rel="stylesheet" href="../css/mobile.css">
 </head>
 <body>
 
@@ -431,7 +432,7 @@ PAGE = """<!DOCTYPE html>
   </section>
 </main>
 
-<footer><div class="wrap"><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
+<footer><div class="wrap"><a class="official" href="../assets/wechat.jpg" target="_blank" rel="noopener"><img src="../assets/wechat.jpg" width="86" height="86" alt="蘅桐智算微信公众号二维码"><span><strong>关注微信公众号</strong><small>扫码关注</small></span></a><span>蘅桐智算 HENGTONG AI · 企业级 AI Agent 落地服务商</span><span>© 2026 HENGTONG AI</span></div></footer>
 
 <script>
 (function () {{
